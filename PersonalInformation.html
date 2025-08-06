@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front End Testim</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> 
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="country.js"></script>
+ <style>
+
+  
+  fieldset {
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+  
+  legend {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  
+  .column {
+    flex: 1;
+    margin-right: 10px;
+  }
+  
+  input[type=text],
+  input[type=email],
+  input[type=number],
+  input[type=tel] {
+    width: calc(100% - 12px);
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 0.9em;
+  }
+  
+  input[type=checkbox] {
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  
+  .btn-submit {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-top: 20px;
+  }
+  
+  .btn-submit:hover {
+    background-color: #45a049;
+  }
+  .styled-select {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .styled-select select {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        font-size: 0.9rem;
+        line-height: 1.3;
+        color: #555;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background-color: #fff;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+    }
+
+    .styled-select::after {
+        content: '\25BC';
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        transform: translateY(-50%);
+        pointer-events: none;
+        color: #555;
+    }
+ </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1>Logo</h1>
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="#">About Us</a>
+               
+            </div>
+         
+            <div class="profile-area">
+                
+                <button id="menu-btn">
+                    <span class="material-icons">menu</span>
+                </button>
+                
+                <div class="theme-btn">
+                    <span class="material-icons active">light_mode</span>
+                        <span class="material-icons">
+                            dark_mode
+                            </span>
+                </div>
+            
+                   
+           
+                <div class="profile">
+                    <div class="profile-photo">
+                        <img src="./images/f.png" alt="Profile Photo">
+                    </div>
+                    <h3>Albine Kqiku</h3>
+                    <span class="material-icons dropdown-toggle">
+                        expand_more
+                    </span>
+                    <div class="dropdown-content">
+                        <!-- Dropdown content goes here -->
+                        <a href="setting.html">Profile</a>
+                        <a href="#">Option 2</a>
+                        <a href="#">Option 3</a>
+                    </div>
+                </div>
+              
+              
+             
+              
+            </div>
+        </div>
+    </nav>
+    <!-- END OF NAVBAR -->
+    <main>
+        <aside>
+            <button id="close-btn">
+                <span class="material-icons">close</span>
+            </button>
+            <div class="sidebar">
+                <div class="search-bar">
+                    <input type="search" placeholder="Search">
+                    <button type="button">
+                        <span class="material-icons">search</span>
+                    </button>
+                </div>
+                <br>
+                <a href="#" class="active">
+                    <span class="material-icons">dashboard</span>
+                    <h4>Dashboard</h4>
+                </a>
+                <div class="dropdown">
+                    <a href="#" class="dropbtn ">
+                        <span class="material-icons">data_usage</span>
+                        <h4>Information</h4>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Personalinfo.html">
+                            <span class="fa fa-flag flag-green"></span> Personal
+                        </a>
+                        <a href="Educationinfo.html">
+                            <span class="fa fa-flag flag-red"></span> Education
+                        </a>
+                     
+                        <a href="update_info_Medicaleducation.html">
+                            <span class="fa fa-flag flag-orange"></span> Medical Education
+                        </a>
+                        <a href="update_info_gschool.html">
+                            <span class="fa fa-flag flag-orange"></span> Other Graduate School
+                        </a>
+                        <a href="Profile.html">
+                            <span class="fa fa-flag flag-orange"></span> Profile
+                        </a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="#" class="dropbtn ">
+                        <span class="material-icons">local_hospital</span>
+                        <h4>Hospital</h4>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Createhospital.html">
+                            <span class=""></span> Create Hospital
+                        </a>
+                    
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="#" class="dropbtn">
+                        <span class="material-icons">work</span>
+                        <h4>Job</h4>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Index2.html">
+                            <span class="material-icons">work_outline</span> Jobs
+                        </a>
+                
+                        <a href="CreateJobs.html">
+                            <span class="material-icons">create</span> Create Jobs
+                        </a>
+                    </div>
+                </div>
+               
+                <a href="#">
+                    <span class="material-icons">chat</span>
+                    <h4>Messages</h4>
+                </a>
+                <a href="#">
+                    <span class="material-icons">help_center</span>
+                    <h4>Help Center</h4>
+                </a>
+                <a href="#">
+                    <span class="material-icons">settings</span>
+                    <h4>Settings</h4>
+                </a>
+                <br>
+                <div class="sidebar-footer" style="padding-left: 30px;">
+                    <div class="profile">
+                        <div class="profile-photo">
+                            <img src="images/prfdefault.jpeg" alt="Profile Photo">
+                        </div>
+                        <h5>Albine Kqiku</h5>
+                        <div class="dropdown">
+                            <button onclick="toggleDropdown()" class="dropbtn"></button><span class="material-icons dropdown-toggle">
+                                expand_more
+                            </span>
+                          
+                            <div id="myDropdown" class="dropdown-content text-center">
+                                    <!-- Dropdown content goes here -->
+                                    <img class="smaller"src="images/prfdefault.jpeg" alt="Profile Photo">
+                                    <a href="#">Speciality</a>
+                                    <a href="setting.html">Profile</a>
+                                    <a href="#">Setting</a>
+                                    <a href="#">Log out</a>
+                                </div>
+                       
+                        
+                    </div>
+            
+            </aside>
+       
+
+        
+        <!-- END OF ASIDE -->
+        <section class="middle">
+            
+            <div class="container">
+                <form>
+                    <fieldset>
+                        <legend>Personal Information</legend>
+                        <div class="row">
+                            <div class="column">
+                                <label for="firstName">Legal First Name</label>
+                                <input type="text" id="firstName" name="firstName" value="Teviah" required>
+                            </div>
+                            <div class="column">
+                                <label for="middleName">Legal Middle Name</label>
+                                <input type="text" id="middleName" name="middleName" value="Erik">
+                            </div>
+                            <div class="column">
+                                <label for="lastName">Legal Last Name</label>
+                                <input type="text" id="lastName" name="lastName" value="Sachs" required>
+                            </div>
+                            <div class="column">
+                                <label for="suffix">Suffix</label>
+                                <input type="text" id="suffix" name="suffix" value="suffix">
+                            </div>
+                            <div class="column">
+                                <label for="previous">Previous Surname</label>
+                                <input type="text" id="previous" name="previous" value="previous">
+                            </div>
+                            <div class="column">
+                                <label for="ssn">Social Security Number</label>
+                                <input type="text" id="ssn" name="ssn" value="####-##-####">
+                            </div>
+                            <div class="column">
+                                <label for="birthDate">Birth Date</label>
+                                <input type="text" id="birthDate" name="birthDate" value="03/13/####" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="column">
+                                <label for="preferredPhone">Preferred Phone</label>
+                                <input type="tel" id="preferredPhone" name="preferredPhone" value="123" required>
+                            </div>
+                            <div class="column">
+                                <label for="phoneType">Preferred Phone Type</label>
+                                <div class="styled-select">
+                                    <select id="phoneType" name="phoneType" required>
+                                        <option value="">Select Phone Type</option>
+                                        <option value="mobile">Mobile</option>
+                                        <option value="home">Home</option>
+                                        <option value="work">Work</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <label for="otherPhone">Other Phone</label>
+                                <input type="tel" id="otherPhone" name="otherPhone" value="123" required>
+                            </div>
+                            <div class="column">
+                                <label for="otherPhoneType">Other Phone Type</label>
+                                <div class="styled-select">
+                                    <select id="otherPhoneType" name="otherPhoneType" required>
+                                        <option value="">Select Phone Type</option>
+                                        <option value="mobile">Mobile</option>
+                                        <option value="home">Home</option>
+                                        <option value="work">Work</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <label for="preferredEmail">Preferred Email</label>
+                                <input type="email" id="preferredEmail" name="preferredEmail" value="user@example.com" required>
+                            </div>
+                        </div>
+                    </fieldset>
+                    
+                  
+                    <fieldset>
+                        <legend>Contact Information</legend>
+                        <div class="row">
+                            <div class="column">
+                                <label for="address">Address</label>
+                                <input type="text" id="address" name="address" value="1111 Light Street 606" required>
+                            </div>
+                            <div class="column">
+                                <label for="city">City</label>
+                                <input type="text" id="city" name="city" value="Baltimore" required>
+                            </div>
+                            <div class="column">
+                                <label for="state">State/Province</label>
+                                <input type="text" id="state" name="state" value="MD" required>
+                            </div>
+                            <div class="column">
+                                <label for="zip">Zip Code</label>
+                                <input type="text" id="zip" name="zip" value="21230" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="column">
+                                <label for="country">Country</label>
+                                <div class="styled-select">
+
+                                <select id="country" name="country" required>
+                                    <option value="">Select Country</option>
+                                    <option value="United States" selected>United States</option>
+                                    <option value="Canada">Canada</option>
+                                    <option value="Mexico">Mexico</option>
+                                    <!-- Add more countries as needed -->
+                                </select>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    
+                  
+        
+                    <fieldset>
+                        <legend>Preferred Mailing Address</legend>
+                        <div class="row">
+                            <div class="column">
+                                <label for="mailingaddress">Mailing Address</label>
+                                <input type="text" id="mailingaddress" name="mailingaddress" value="1111 Light Street 606" required>
+                            </div>
+                            <div class="column">
+                                <label for="mailingcity">Mailing City</label>
+                                <input type="text" id="mailingcity" name="mailingcity" value="Baltimore" required>
+                            </div>
+                            <div class="column">
+                                <label for="mailingstate">Mailing State/Province</label>
+                                <input type="text" id="mailingstate" name="mailingstate" value="MD" required>
+                            </div>
+                            <div class="column">
+                                <label for="mailingzip">Mailing Zip Code</label>
+                                <input type="text" id="mailingzip" name="mailingzip" value="21230" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="column">
+                                <label for="mailingcountry">Mailing Country</label>
+                                <div class="styled-select">
+                                    <select id="mailingcountry" name="mailingcountry" required>
+                                        <option value="">Select Country</option>
+                                        <option value="United States" selected>United States</option>
+                                        <option value="Canada">Canada</option>
+                                        <option value="Mexico">Mexico</option>
+                                        <!-- Add more countries as needed -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <label for="birthcity">Birth City</label>
+                                <input type="text" id="birthcity" name="birthcity" value="Baltimore" required>
+                            </div>
+                            <div class="column">
+                                <label for="birthcountry">Birth Country</label>
+                                <div class="styled-select">
+                                    <select id="birthcountry" name="birthcountry" required>
+                                        <option value="">Select Country</option>
+                                        <option value="United States" selected>United States</option>
+                                        <option value="Canada">Canada</option>
+                                        <option value="Mexico">Mexico</option>
+                                        <!-- Add more countries as needed -->
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="column">
+                                <label for="birthstate">Birth State/Province</label>
+                                <input type="text" id="birthstate" name="birthstate" value="MD" required>
+                            </div>
+                            <div class="column">
+                                <label for="npinumber">NPI Number</label>
+                                <input type="number" id="npinumber" name="npinumber" value="123" required>
+                            </div>
+                            <div class="column">
+                                <label for="contactname">Emergency Contact Name</label>
+                                <input type="text" id="contactname" name="contactname" value="John Doe" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="column">
+                                <label for="primaryspeciality">Primary Specialty</label>
+                                <div class="styled-select">
+                                    <select id="primaryspeciality" name="primaryspeciality" required>
+                                        <option value="">Select Primary Specialty</option>
+                                        <option value="General Surgery" selected>General Surgery</option>
+                                        <!-- Add more specialties as needed -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <label for="secondaryspeciality">Secondary Specialty</label>
+                                <div class="styled-select">
+                                    <select id="secondaryspeciality" name="secondaryspeciality" required>
+                                        <option value="">Select Secondary Specialty</option>
+                                        <option value="None" selected>None</option>
+                                        <!-- Add more specialties as needed -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <label for="relationship">Relationship to Applicant</label>
+                                <div class="styled-select">
+                                    <select id="relationship" name="relationship" required>
+                                        <option value="">Select Relationship</option>
+                                        <option value="Spouse">Spouse</option>
+                                        <option value="Parent">Parent</option>
+                                        <option value="Sibling">Sibling</option>
+                                        <!-- Add more options as needed -->
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="column">
+                                <label for="contactphone">Emergency Contact Phone</label>
+                                <input type="tel" id="contactphone" name="contactphone" value="+1 123 456 7890" required>
+                            </div>
+                            <div class="column">
+                                <label for="contactemail">Emergency Contact Email</label>
+                                <input type="email" id="contactemail" name="contactemail" value="example@example.com" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="column">
+                                <label for="legally">Are you able to work legally in the USA?</label>
+                                <div class="styled-select">
+                                    <select id="legally" name="legally" required>
+                                        <option value="">Select</option>
+                                        <option value="Yes" selected>Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <label for="authorization">Work Authorization</label>
+                                <div class="styled-select">
+                                    <select id="authorization" name="authorization" required>
+                                        <option value="">Select Work Authorization</option>
+                                        <option value="US Citizen" selected>US Citizen</option>
+                                        <option value="Permanent Resident">Permanent Resident</option>
+                                        <option value="Work Visa">Work Visa</option>
+                                        <!-- Add more options as needed -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="permissions-content">
+                                <div class="select-buttons">
+                                    <label for="availablePermissions">Language Spoken other than English:</label> &nbsp;&nbsp;
+                                    <select id="availablePermissions" multiple size="4">
+                                        <option value="americansign">American Sign Language</option>
+                                        <option value="arabic">Arabic</option>
+                                        <option value="cantonese">Cantonese</option>
+                                        <!-- Add more options as needed -->
+                                    </select>
+                                    <div class="buttons">
+                                        <button id="selectAllAvailablePermissions">Select All</button>
+                                        <button id="addPermission">Add &rarr;</button>
+                                        <button id="removePermission">&larr; Remove</button>
+                                    </div>
+                                </div>
+                                <div class="selected-permissions">
+                                    <label for="selectedPermissions">Selected Languages:</label>
+                                    <select id="selectedPermissions" name="selectedPermissions" multiple size="4"></select>
+                                </div>
+                            </div>
+                            
+                            </div>
+                        </div>
+                    </fieldset>
+                    
+                  <div class="form-row">
+                    <button type="submit" class="btn-submit">Save</button>
+                </div>
+                </form>
+                </div>
+        </section>
+
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                  
+                </ul>
+            </div>
+            <div class="footer-links">
+                <p>Stay in touch</p>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                    <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                </ul>
+            </div>
+            <div class="footer-legal">
+                <p>&copy; Green Tech. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+     <!-- END OF ASIDE -->
+     <script>
+                 document.addEventListener("DOMContentLoaded", function() {
+    const themeButton = document.querySelector('.theme-btn');
+    const sidebar = document.querySelector('aside');
+    const nav = document.querySelector('nav');
+
+    function moveThemeButtonToSidebar() {
+        if (themeButton && sidebar && !sidebar.contains(themeButton)) {
+            sidebar.appendChild(themeButton);
+            sidebar.style.position = "absolute"; // Ensure sidebar has a position set
+            themeButton.style.position = "absolute"; // Position the theme button absolutely
+            themeButton.style.bottom = "20px"; // Adjust bottom spacing as needed
+            themeButton.style.left = "50%"; // Center the button horizontally
+            themeButton.style.transform = "translateX(-50%)"; // Center the button horizontally
+        }
+    }
+
+    function toggleThemeButtonLocation() {
+        if (window.innerWidth < 768) {
+            moveThemeButtonToSidebar();
+        } else {
+            moveThemeButtonToNav();
+        }
+    }
+
+    toggleThemeButtonLocation(); // Move the theme button on page load
+
+    window.addEventListener('resize', function() {
+        toggleThemeButtonLocation(); // Move the theme button when the window is resized
+    });
+});
+
+                </script>
+                
+    
+    
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.6.0/chart.min.js" integrity="sha512-GMGzUEevhWh8Tc/njS0bDpwgxdCJLQBWG3Z2Ct+JGOpVnEmjvNx6ts4v6A2XJf1HOrtOsfhv3hBKpK9kE5z8AQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

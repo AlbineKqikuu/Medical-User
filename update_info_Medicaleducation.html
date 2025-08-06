@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> 
+        <title>Front End Testim</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    </head>
+    <body>
+        <nav>
+            <div class="container">
+                <h1>Logo</h1>
+                <div class="links">
+                    <a href="index.html">Home</a>
+                    <a href="#">About Us</a>
+            
+                </div>
+             
+                <div class="profile-area">
+                    <button id="menu-btn">
+                        <span class="material-icons">menu</span>
+                    </button>
+                    <div class="theme-btn">
+                        <span class="material-icons active">light_mode</span>
+                            <span class="material-icons">
+                                dark_mode
+                                </span>
+                    </div>
+                  
+                    <div class="profile">
+                        <div class="profile-photo">
+                            <img src="./images/f.png" alt="Profile Photo">
+                        </div>
+                        <h3>Albine Kqiku</h3>
+                        <span class="material-icons dropdown-toggle">
+                            expand_more
+                        </span>
+                        <div class="dropdown-content">
+                            <!-- Dropdown content goes here -->
+                            <img class="smaller"src="images/prfdefault.jpeg" alt="Profile Photo">
+                            <a href="#">Lorem Ipsum</a>
+                            <a href="setting.html">Profile</a>
+                            <a href="#">Setting</a>
+                            <a href="#">Log out</a>
+                        </div>
+                    </div>
+                  
+                  
+                  
+                  
+                </div>
+            </div>
+        </nav>
+        <!-- END OF NAVBAR -->
+        <main>
+            <aside>
+<button id="close-btn">
+    <span class="material-icons">close</span>
+</button>
+<div class="sidebar">
+    <div class="search-bar">
+        <input type="search" placeholder="Search">
+        <button type="button">
+            <span class="material-icons">search</span>
+        </button>
+    </div>
+    <br>
+    <a href="#" class="active">
+        <span class="material-icons">dashboard</span>
+        <h4>Dashboard</h4>
+    </a>
+    <div class="dropdown">
+        <a href="#" class="dropbtn ">
+            <span class="material-icons">data_usage</span>
+            <h4>Information</h4>
+        </a>
+        <div class="dropdown-content">
+            <a href="Personalinfo.html">
+                <span class="fa fa-flag flag-green"></span> Personal
+            </a>
+            <a href="Educationinfo.html">
+                <span class="fa fa-flag flag-red"></span> Education
+            </a>
+         
+            <a href="update_info_Medicaleducation.html">
+                <span class="fa fa-flag flag-orange"></span> Medical Education
+            </a>
+            <a href="update_info_gschool.html">
+                <span class="fa fa-flag flag-orange"></span> Other Graduate School
+            </a>
+            <a href="Profile.html">
+                <span class="fa fa-flag flag-orange"></span> Profile
+            </a>
+        </div>
+    </div>
+    <div class="dropdown">
+        <a href="#" class="dropbtn ">
+            <span class="material-icons">local_hospital</span>
+            <h4>Hospital</h4>
+        </a>
+        <div class="dropdown-content">
+            <a href="Createhospital.html">
+                <span class=""></span> Create Hospital
+            </a>
+        
+        </div>
+    </div>
+    <div class="dropdown">
+        <a href="#" class="dropbtn">
+            <span class="material-icons">work</span>
+            <h4>Job</h4>
+        </a>
+        <div class="dropdown-content">
+            <a href="Index2.html">
+                <span class="material-icons">work_outline</span> Jobs
+            </a>
+    
+            <a href="CreateJobs.html">
+                <span class="material-icons">create</span> Create Jobs
+            </a>
+        </div>
+    </div>
+   
+    <a href="#">
+        <span class="material-icons">chat</span>
+        <h4>Messages</h4>
+    </a>
+    <a href="#">
+        <span class="material-icons">help_center</span>
+        <h4>Help Center</h4>
+    </a>
+    <a href="#">
+        <span class="material-icons">settings</span>
+        <h4>Settings</h4>
+    </a>
+    <br>
+    <div class="sidebar-footer" style="padding-left: 30px;">
+        <div class="profile">
+            <div class="profile-photo">
+                <img src="images/prfdefault.jpeg" alt="Profile Photo">
+            </div>
+            <h5>Albine Kqiku</h5>
+            <div class="dropdown">
+                <button onclick="toggleDropdown()" class="dropbtn"></button><span class="material-icons dropdown-toggle">
+                    expand_more
+                </span>
+              
+                <div id="myDropdown" class="dropdown-content text-center">
+                        <!-- Dropdown content goes here -->
+                        <img class="smaller"src="images/prfdefault.jpeg" alt="Profile Photo">
+                        <a href="#">Speciality</a>
+                        <a href="setting.html">Profile</a>
+                        <a href="#">Setting</a>
+                        <a href="#">Log out</a>
+                    </div>
+           
+            
+        </div>
+
+
+    </aside>
+    <script>// Get all sidebar links
+        var sidebarLinks = document.querySelectorAll('.sidebar-link');
+        
+        // Add click event listener to each sidebar link
+        sidebarLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                // Remove the 'active' class from all sidebar links
+                sidebarLinks.forEach(function(l) {
+                    l.classList.remove('active');
+                });
+                
+                // Add the 'active' class to the clicked sidebar link
+                link.classList.add('active');
+            });
+        });
+        </script>
+            <!-- END OF ASIDE -->
+            <section class="middle">
+            
+                
+
+            <div class="table-container">
+                <form>
+                    <h1 class="personal-info-header">Medical Education</h1>
+                    <div class="form-row">
+                        <div class="input-container">
+                            <label for="institution"><i class="fas fa-school"></i> Institution:</label>
+                            <input type="text" class="profile-input" id="institution" name="institution" >
+                        </div>
+                        <div class="input-container">
+                            <label for="degreeaw" class="profile-label"><i class="fas fa-graduation-cap"></i> Degreeaw:</label>
+                            <select class="profile-input" id="degreeaw" name="degreeaw">
+                                <option value="degree 1">degree 1</option>
+                                <option value="degree 2">degree 2</option>
+                            </select>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-container">
+                            <label for="degree" class="profile-label"><i class="fas fa-graduation-cap"></i> Degree:</label>
+                            <select class="profile-input" id="degree" name="degree">
+                                <option value="degree 1">degree 1</option>
+                                <option value="degree 2">degree 2</option>
+                            </select>
+                            </select>
+                        </div>
+                        <div class="input-container">
+                            <label for="address"><i class="fas fa-map-marker-alt"></i> Address  Line 1:</label>
+                            <input type="text" class="profile-input" id="address1" name="address1">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-container">
+                            <label for="address"><i class="fas fa-map-marker-alt"></i> Address  Line 2:</label>
+                            <input type="text" class="profile-input" id="address2" name="address2">
+                        </div>
+                        <div class="input-container">
+                            <label for="city"><i class="fas fa-city"></i> City:</label>
+                            <input type="text" class="profile-input" id="city" name="city" >
+                        </div>
+                  
+                    </div>
+                    <div class="form-row">
+                        <div class="input-container">
+                            <label for="state" class="profile-label"><i class="fas fa-map-marker-alt"></i> State:</label>
+                            <select class="profile-input" id="state" name="state">
+                                <option value="state 1">state 1</option>
+                                <option value="state 2">state 2</option>
+                            </select>
+                            </select>
+                        </div>
+                        <div class="input-container">
+                            <label for="zip"><i class="fas fa-map-marker-alt"></i> Zip Code:</label>
+                            <input type="text" class="profile-input" id="zip" name="zip" >
+                        </div>
+                    
+                    </div>
+                    <div class="form-row">
+                        <div class="input-container">
+                            <label for="country" class="profile-label"><i class="fas fa-globe"></i> Country:</label>
+                            <select class="profile-input" id="country" name="country">
+                                <option value="country 1">country 1</option>
+                                <option value="country 2">country 2</option>
+                            </select>
+                            </select>
+                        </div>
+                        <div class="input-container">
+                            <label for="phone"><i class="fas fa-phone"></i> Phone:</label>
+                            <input type="text" class="profile-input" id="phone" name="phone" >
+                        </div>
+                     
+                    </div>
+                    <div class="form-row">
+                        <div class="input-container">
+                            <label for="start"><i class="far fa-calendar-alt"></i> Start Date:</label>
+                            <input type="date" class="profile-input" id="start" name="start" >
+                        </div>
+                        <div class="input-container">
+                            <label for="end"><i class="far fa-calendar-alt"></i> End Date:</label>
+                            <input type="date" class="profile-input" id="end" name="end" >
+                        </div>
+                      
+                        
+                    </div>
+                    <div class="form-row">
+                        <div class="input-container">
+                            <label for="graduated" class="profile-label"><i class="fas fa-graduation-cap"></i> Graduated:</label>
+                            <select class="profile-input" id="graduated" name="graduated">
+                                <option value="grad 1">grad 1</option>
+                                <option value="grad 2">grad 2</option>
+                            </select>
+                            </select>
+                        </div>
+                        <div class="input-container">
+                            <label for="date"><i class="far fa-calendar-alt"></i> Date of Graduation:</label>
+                            
+                            <input type="date" class="profile-input" id="date" name="date" >
+                        </div>
+                       
+                    </div>
+                    <br>
+                    <div class="form-row">
+                        <button type="submit">Save</button>
+                    </div>
+                </form>
+            </div>
+   
+        </div>
+                    </section>
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function() {
+           const themeButton = document.querySelector('.theme-btn');
+           const sidebar = document.querySelector('aside');
+           const nav = document.querySelector('nav');
+       
+           function moveThemeButtonToSidebar() {
+               if (themeButton && sidebar && !sidebar.contains(themeButton)) {
+                   sidebar.appendChild(themeButton);
+                   sidebar.style.position = "absolute"; // Ensure sidebar has a position set
+                   themeButton.style.position = "absolute"; // Position the theme button absolutely
+                   themeButton.style.bottom = "20px"; // Adjust bottom spacing as needed
+                   themeButton.style.left = "50%"; // Center the button horizontally
+                   themeButton.style.transform = "translateX(-50%)"; // Center the button horizontally
+               }
+           }
+       
+           function toggleThemeButtonLocation() {
+               if (window.innerWidth < 768) {
+                   moveThemeButtonToSidebar();
+               } else {
+                   moveThemeButtonToNav();
+               }
+           }
+       
+           toggleThemeButtonLocation(); // Move the theme button on page load
+       
+           window.addEventListener('resize', function() {
+               toggleThemeButtonLocation(); // Move the theme button when the window is resized
+           });
+       });
+       
+                       </script>
+        
+                </main>
+                <footer>
+                    <div class="footer-content">
+                        <div class="footer-about">
+                            <ul>
+                                <li><a href="#">Home</a></li>
+                                <li><a href="#">About</a></li>
+                              
+                            </ul>
+                        </div>
+                        <div class="footer-links">
+                            <p>Stay in touch</p>
+                            <ul>
+                                <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                                <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-legal">
+                            <p>&copy; Green Tech. All Rights Reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+                
+                 <!-- END OF ASIDE -->
+                 <script>document.addEventListener("click", function(event) {
+                    var dropdownToggle = document.querySelector(".dropdown-toggle");
+                    var dropdownContent = document.querySelector(".dropdown-content");
+                
+                    if (event.target === dropdownToggle) {
+                        dropdownContent.style.display = (dropdownContent.style.display === "block") ? "none" : "block";
+                    } else {
+                        dropdownContent.style.display = "none";
+                    }
+                });</script>
+                 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.6.0/chart.min.js" integrity="sha512-GMGzUEevhWh8Tc/njS0bDpwgxdCJLQBWG3Z2Ct+JGOpVnEmjvNx6ts4v6A2XJf1HOrtOsfhv3hBKpK9kE5z8AQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+           <script src="js/main.js"></script>
+        
+         </body>
+        </html>
+        

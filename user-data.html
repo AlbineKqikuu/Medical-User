@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front End Testim</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> 
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="country.js"></script>
+ 
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1>Logo</h1>
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="#">About Us</a>
+               
+            </div>
+         
+            <div class="profile-area">
+                
+                <button id="menu-btn">
+                    <span class="material-icons">menu</span>
+                </button>
+                
+                <div class="theme-btn">
+                    <span class="material-icons active">light_mode</span>
+                        <span class="material-icons">
+                            dark_mode
+                            </span>
+                </div>
+            
+                   
+           
+                <div class="profile">
+                    <div class="profile-photo">
+                        <img src="./images/f.png" alt="Profile Photo">
+                    </div>
+                    <h3>Albine Kqiku</h3>
+                    <span class="material-icons dropdown-toggle">
+                        expand_more
+                    </span>
+                    <div class="dropdown-content">
+                        <!-- Dropdown content goes here -->
+                        <a href="setting.html">Profile</a>
+                        <a href="#">Option 2</a>
+                        <a href="#">Option 3</a>
+                    </div>
+                </div>
+              
+              
+             
+              
+            </div>
+        </div>
+    </nav>
+    <!-- END OF NAVBAR -->
+    <main>
+        <aside>
+            <button id="close-btn">
+                <span class="material-icons">close</span>
+            </button>
+            <div class="sidebar">
+                <div class="search-bar">
+                    <input type="search" placeholder="Search">
+                    <button type="button">
+                        <span class="material-icons">search</span>
+                    </button>
+                </div>
+                <br>
+                <a href="#" class="active">
+                    <span class="material-icons">dashboard</span>
+                    <h4>Dashboard</h4>
+                </a>
+                <div class="dropdown">
+                    <a href="#" class="dropbtn ">
+                        <span class="material-icons">data_usage</span>
+                        <h4>Information</h4>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Personalinfo.html">
+                            <span class="fa fa-flag flag-green"></span> Personal
+                        </a>
+                        <a href="Educationinfo.html">
+                            <span class="fa fa-flag flag-red"></span> Education
+                        </a>
+                     
+                        <a href="update_info_Medicaleducation.html">
+                            <span class="fa fa-flag flag-orange"></span> Medical Education
+                        </a>
+                        <a href="update_info_gschool.html">
+                            <span class="fa fa-flag flag-orange"></span> Other Graduate School
+                        </a>
+                        <a href="Profile.html">
+                            <span class="fa fa-flag flag-orange"></span> Profile
+                        </a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="#" class="dropbtn ">
+                        <span class="material-icons">local_hospital</span>
+                        <h4>Hospital</h4>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Createhospital.html">
+                            <span class=""></span> Create Hospital
+                        </a>
+                    
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="#" class="dropbtn">
+                        <span class="material-icons">work</span>
+                        <h4>Job</h4>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Index2.html">
+                            <span class="material-icons">work_outline</span> Jobs
+                        </a>
+                
+                        <a href="CreateJobs.html">
+                            <span class="material-icons">create</span> Create Jobs
+                        </a>
+                    </div>
+                </div>
+               
+                <a href="#">
+                    <span class="material-icons">chat</span>
+                    <h4>Messages</h4>
+                </a>
+                <a href="#">
+                    <span class="material-icons">help_center</span>
+                    <h4>Help Center</h4>
+                </a>
+                <a href="#">
+                    <span class="material-icons">settings</span>
+                    <h4>Settings</h4>
+                </a>
+                <br>
+                <div class="sidebar-footer" style="padding-left: 30px;">
+                    <div class="profile">
+                        <div class="profile-photo">
+                            <img src="images/prfdefault.jpeg" alt="Profile Photo">
+                        </div>
+                        <h5>Albine Kqiku</h5>
+                        <div class="dropdown">
+                            <button onclick="toggleDropdown()" class="dropbtn"></button><span class="material-icons dropdown-toggle">
+                                expand_more
+                            </span>
+                          
+                            <div id="myDropdown" class="dropdown-content text-center">
+                                    <!-- Dropdown content goes here -->
+                                    <img class="smaller"src="images/prfdefault.jpeg" alt="Profile Photo">
+                                    <a href="#">Speciality</a>
+                                    <a href="setting.html">Profile</a>
+                                    <a href="#">Setting</a>
+                                    <a href="#">Log out</a>
+                                </div>
+                       
+                        
+                    </div>
+            
+            </aside>
+       
+
+        
+        <!-- END OF ASIDE -->
+        <section class="middle">
+            
+            <div class="profile-container">
+                <form class="profile-form">
+                    <div class="profile-image">
+                        <!-- Your profile image goes here -->
+                        <img src="images/prfdefault.jpeg" alt="Profile Image">
+                    </div>
+                    <div class="form-row">
+                    <div class="input-group">
+                        <label for="username" class="profile-label"><i class="fas fa-user"></i> Username </label>
+                        <input type="text" id="username" name="username" class="profile-input" placeholder="Enter Username">
+                    </div>
+                    </div>
+                    <div class="form-row">
+                    <div class="input-group">
+                        <label for="last-name" class="profile-label"> <i class="fas fa-user"></i> Last Name</label>
+                        <input type="text" id="last-name" name="last-name" class="profile-input" placeholder="Enter Last Name">
+                    </div>
+                    </div>
+                    <div class="form-row">
+                    <div class="input-group">
+                        <label for="email" class="profile-label"><i class="fas fa-envelope"></i> Email Address </label>
+                        <input type="email" id="email" name="email" class="profile-input" placeholder="Enter Email Address">
+                    </div>
+                    </div>
+                    <div class="form-row">
+                    <div class="input-group">
+                        <label for="is-active" class="profile-label"><i class="fas fa-toggle-on"></i> Is Active </label>
+                        <select id="is-active" name="is-active" class="profile-input">
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    </div>
+                    
+                </form>
+            </div>
+            
+            
+            <div class="table-container">
+            <div class="form-container">
+                <form>
+                    <h1 class="personal-info-header">User Details</h1>
+              
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="password"><i class="fas fa-lock"></i> Password </label>
+                            <input type="password" id="password" name="password" placeholder="Enter Password">
+                        </div>
+                        <div class="input-group">
+                            <label for="last-login"><i class="fas fa-clock"></i> Last Login </label>
+                            <input type="date" id="last-login" name="last-login">
+                        </div>
+                    
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <labelfor="superuser"> Superuser Status<input style="width: 10px; background-color: rgb(255, 255, 255);" type="checkbox" id="superuser" name="superuser"> Designates that this user has all Permissions without explicitly assigning them.</label>
+                  
+                        </div>
+                        <div class="input-group">
+                            <label for="username"><i class="fas fa-user"></i> Username </label>
+                            <input type="text" id="username" name="username" pattern="[A-Za-z0-9@/./+/-/_]{1,150}" title="Username must be 150 characters or fewer, consisting of letters, digits, @, /, ., +, -, or _." placeholder="Enter Username" required>
+                        </div>
+                    
+                    
+                    </div>
+                    <div class="groupcontainer">
+
+            <div class="input-group permissions-group">
+                
+                <label for="username" style="text-align:left;"><i class="fas fa-user"></i> User Permissions</label>
+                <div class="permissions-content">
+                    <div class="select-buttons">
+                        <select id="availablePermissions" multiple size="4">
+                            <option value="add">Administration | log entry | Can add log entry</option>
+                            <option value="change">Administration | log entry | Can change log entry</option>
+                            <option value="delete">Administration | log entry | Can delete log entry</option>
+                            <option value="view">Administration | log entry | Can view log entry</option>
+                        </select>
+                        <div class="buttons">
+                            <button id="selectAllAvailablePermissions">Select All</button>
+                            <button id="addPermission">Add &rarr;</button>
+                            <button id="removePermission">&larr; Remove</button>
+                        </div>
+                    </div>
+                    <select id="selectedPermissions" name="selectedPermissions" multiple size="4"></select>
+                </div>
+            </div>
+            
+            <div class="input-group groups-group">
+                <label for="groups"><i class="fas fa-users"></i> Groups</label>
+                <div class="groups-content">
+                    <div class="select-buttons">
+                        <select id="availableGroups" multiple size="4">
+                            <option value="test">Test Group 1</option>
+                            <option value="test">Test Group 2</option>
+                        </select>
+                        <div class="buttons">
+                            <button id="selectAllAvailableGroups">Select All</button>
+                            <button id="addGroup">Add &rarr;</button>
+                            <button id="removeGroup">&larr; Remove</button>
+                        </div>
+                    </div>
+                    <select id="selectedGroups" name="selectedGroups" multiple size="4"></select>
+         </div>
+        </div>
+    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="first-name"><i class="fas fa-user"></i> First Name </label>
+                            <input type="text" id="first-name" name="first-name" placeholder="Enter First Name">
+                        </div>
+                        <div class="input-group">
+                            <label for="last-name"> <i class="fas fa-user"></i> Last Name</label>
+                            <input type="text" id="last-name" name="last-name" placeholder="Enter Last Name">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email Address </label>
+                            <input type="email" id="email" name="email" placeholder="Enter Email Address">
+                        </div>
+                      <div class="input-group checkbox-group">
+                            <label for="staff">Staff Status  <input style="width: 10px;background-color: rgb(255, 255, 255);"type="checkbox" id="staff" name="staff"> Designates whether the user can log into this admin site</label>
+                          
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="active"> Active <input style="width: 10px;background-color: rgb(255, 255, 255);" type="checkbox" id="active" name="active"> Designates whether the user can log into this admin site </label>
+                         
+                        </div>
+                        <div class="input-group">
+                            <label for="date-joined"><i class="far fa-calendar-alt"></i> Date Joined </label>
+                            <input  type="datetime-local" id="date-joined" name="date-joined">
+                        </div>
+                    </div>
+                  
+                    <div class="form-row">
+                        <button type="submit" class="btn-submit">Save</button>
+                    </div>
+                </form>
+                
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                  
+                </ul>
+            </div>
+            <div class="footer-links">
+                <p>Stay in touch</p>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                    <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                </ul>
+            </div>
+            <div class="footer-legal">
+                <p>&copy; Green Tech. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+     <!-- END OF ASIDE -->
+     <script>
+                 document.addEventListener("DOMContentLoaded", function() {
+    const themeButton = document.querySelector('.theme-btn');
+    const sidebar = document.querySelector('aside');
+    const nav = document.querySelector('nav');
+
+    function moveThemeButtonToSidebar() {
+        if (themeButton && sidebar && !sidebar.contains(themeButton)) {
+            sidebar.appendChild(themeButton);
+            sidebar.style.position = "absolute"; // Ensure sidebar has a position set
+            themeButton.style.position = "absolute"; // Position the theme button absolutely
+            themeButton.style.bottom = "20px"; // Adjust bottom spacing as needed
+            themeButton.style.left = "50%"; // Center the button horizontally
+            themeButton.style.transform = "translateX(-50%)"; // Center the button horizontally
+        }
+    }
+
+    function toggleThemeButtonLocation() {
+        if (window.innerWidth < 768) {
+            moveThemeButtonToSidebar();
+        } else {
+            moveThemeButtonToNav();
+        }
+    }
+
+    toggleThemeButtonLocation(); // Move the theme button on page load
+
+    window.addEventListener('resize', function() {
+        toggleThemeButtonLocation(); // Move the theme button when the window is resized
+    });
+});
+
+                </script>
+                
+    
+    
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.6.0/chart.min.js" integrity="sha512-GMGzUEevhWh8Tc/njS0bDpwgxdCJLQBWG3Z2Ct+JGOpVnEmjvNx6ts4v6A2XJf1HOrtOsfhv3hBKpK9kE5z8AQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

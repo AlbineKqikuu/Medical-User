@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> 
+        <title>Front End Testim</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    </head>
+    <body>
+        <nav>
+            <div class="container">
+                <h1>Logo</h1>
+                <div class="links">
+                    <a href="index.html">Home</a>
+                    <a href="#">About Us</a>
+                   
+                </div>
+             
+                <div class="profile-area">
+                    <button id="menu-btn">
+                        <span class="material-icons">menu</span>
+                    </button>
+                    <div class="theme-btn">
+                        <span class="material-icons active">light_mode</span>
+                            <span class="material-icons">
+                                dark_mode
+                                </span>
+                    </div>
+                 
+                    <div class="profile">
+                        <div class="profile-photo">
+                            <img src="./images/f.png" alt="Profile Photo">
+                        </div>
+                        <h3>Albine Kqiku</h3>
+                        <span class="material-icons dropdown-toggle">
+                            expand_more
+                        </span>
+                        <div class="dropdown-content">
+                            <!-- Dropdown content goes here -->
+                            <a href="setting.html">Profile</a>
+                            <a href="#">Option 2</a>
+                            <a href="#">Option 3</a>
+                        </div>
+                    </div>
+                  
+                  
+                 
+                  
+                </div>
+            </div>
+        </nav>
+        <!-- END OF NAVBAR -->
+        <main>
+            <aside>
+                <button id="close-btn">
+                    <span class="material-icons">close</span>
+                </button>
+                <div class="sidebar">
+                    <div class="search-bar">
+                        <input type="search" placeholder="Search">
+                        <button type="button">
+                            <span class="material-icons">search</span>
+                        </button>
+                    </div>
+                    <br>
+                    <a href="#" class="active">
+                        <span class="material-icons">dashboard</span>
+                        <h4>Dashboard</h4>
+                    </a>
+                    <div class="dropdown">
+                        <a href="#" class="dropbtn ">
+                            <span class="material-icons">data_usage</span>
+                            <h4>Information</h4>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="Personalinfo.html">
+                                <span class="fa fa-flag flag-green"></span> Personal
+                            </a>
+                            <a href="Educationinfo.html">
+                                <span class="fa fa-flag flag-red"></span> Education
+                            </a>
+                         
+                            <a href="update_info_Medicaleducation.html">
+                                <span class="fa fa-flag flag-orange"></span> Medical Education
+                            </a>
+                            <a href="update_info_gschool.html">
+                                <span class="fa fa-flag flag-orange"></span> Other Graduate School
+                            </a>
+                            <a href="Profile.html">
+                                <span class="fa fa-flag flag-orange"></span> Profile
+                            </a>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <a href="#" class="dropbtn ">
+                            <span class="material-icons">local_hospital</span>
+                            <h4>Hospital</h4>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="Createhospital.html">
+                                <span class=""></span> Create Hospital
+                            </a>
+                        
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <a href="#" class="dropbtn">
+                            <span class="material-icons">work</span>
+                            <h4>Job</h4>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="Index2.html">
+                                <span class="material-icons">work_outline</span> Jobs
+                            </a>
+                    
+                            <a href="CreateJobs.html">
+                                <span class="material-icons">create</span> Create Jobs
+                            </a>
+                        </div>
+                    </div>
+                   
+                    <a href="#">
+                        <span class="material-icons">chat</span>
+                        <h4>Messages</h4>
+                    </a>
+                    <a href="#">
+                        <span class="material-icons">help_center</span>
+                        <h4>Help Center</h4>
+                    </a>
+                    <a href="#">
+                        <span class="material-icons">settings</span>
+                        <h4>Settings</h4>
+                    </a>
+                    <br>
+                    <div class="sidebar-footer" style="padding-left: 30px;">
+                        <div class="profile">
+                            <div class="profile-photo">
+                                <img src="images/prfdefault.jpeg" alt="Profile Photo">
+                            </div>
+                            <h5>Albine Kqiku</h5>
+                            <div class="dropdown">
+                                <button onclick="toggleDropdown()" class="dropbtn"></button><span class="material-icons dropdown-toggle">
+                                    expand_more
+                                </span>
+                              
+                                <div id="myDropdown" class="dropdown-content text-center">
+                                        <!-- Dropdown content goes here -->
+                                        <img class="smaller"src="images/prfdefault.jpeg" alt="Profile Photo">
+                                        <a href="#">Speciality</a>
+                                        <a href="setting.html">Profile</a>
+                                        <a href="#">Setting</a>
+                                        <a href="#">Log out</a>
+                                    </div>
+                           
+                            
+                        </div>
+                </aside>
+            <!-- END OF ASIDE -->
+     
+      <section class="middle">     
+    <div class="table-container">
+        <form class="detailsinputs">
+            <h1 class="personal-info-header">Personal Information</h1>
+            <div class="form-row">        
+                <div class="input-group">
+                    <label for="prefixInput" class="profile-label"><i class="fas fa-user"></i> Prefix: </label>
+                    <input type="text" id="prefixInput" class="profile-input" list="prefixList" placeholder="Search Prefix...">
+                    <datalist id="prefixList">
+                        <option value="Mr.">
+                        <option value="Mrs.">
+                        <option value="Ms.">
+                        <option value="Dr.">
+                    </datalist>
+                </div>
+                <div class="input-group">
+                    <label for="suffixInput" class="profile-label"><i class="fas fa-user"></i> Suffix: </label>
+                    <input type="text" id="suffixInput" class="profile-input" list="suffixList" placeholder="Search Suffix...">
+                    <datalist id="suffixList">
+                        <option value="Jr.">
+                        <option value="Sr.">
+                        <option value="II">
+                        <option value="III">
+                    </datalist>
+                </div>
+            </div>
+            <div class="form-row">        
+                <div class="input-group">
+                    <label for="genderInput" class="profile-label"><i class="fas fa-user "></i> Gender: </label>
+                    <input type="text" id="genderInput" class="profile-input" list="genderList" placeholder="Search Gender...">
+                    <datalist id="genderList">
+                        <option value="Male">
+                        <option value="Female">
+                        <option value="Other">
+                    </datalist>
+                </div>
+                <div class="input-container">
+                    <label for="ssn"><i class="fas fa-id-card"></i> Social Security Number:</label>
+                    <input type="text" id="ssn" name="ssn" value="123-45-6781">
+                </div>
+             
+            </div>
+            <div class="form-row">
+                <div class="input-container">
+                    <label for="birthdate"><i class="fas fa-id-card"></i> Birthdate:</label>
+                    <input type="date" id="birthdate" name="birthdate" value="">
+                </div>
+                <div class="input-container">
+                    <label for="birthCity"><i class="fas fa-city"></i> Birth City:</label>
+                    <input type="text" id="birthCity" name="birthCity" value="Fushe Kosove">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-container">
+                    <label for="birthCountry"><i class="fas fa-map-marker-alt"></i> Birth Country:</label>
+                    <input type="text" id="birthCountry" name="birthCountry" value="New York">
+                </div>
+                <div class="input-container">
+                    <label for="birthState"><i class="fas fa-map-marker-alt"></i> Birth State/Province:</label>
+                    <input type="text" id="birthState" name="birthState" value="New York">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-container">
+                    <label for="preferredPhoneType"><i class="fas fa-phone-alt"></i> Preferred Phone Type:</label>
+                    <input type="text" id="preferredPhoneType" name="preferredPhoneType" value="Mobile">
+                </div>
+                <div class="input-container">
+                    <label for="phone"><i class="fas fa-phone"></i> Phone:</label>
+                    <input type="tel" id="phone" name="phone" value="123-456-7897">
+                </div>
+            </div>
+            <div class="form-row" id="phoneSection">
+                <div class="input-container">
+                    <label for="phoneType"><i class="fas fa-phone"></i> Phone Type:</label>
+                    <input type="text" id="phoneType" name="phoneType" value="Home">
+                </div>
+                <div class="input-container">
+                    <label for="otherPhone"><i class="fas fa-phone"></i> Other Phone:     <button style="padding: 5px 10px;" type="button" onclick="addPhoneField()">+</button></label>
+                    <input type="tel" id="otherPhone" name="otherPhone" value="123-456-7897">
+                
+                </div>
+                
+            </div>
+          
+            <div class="form-row">
+                
+                
+                <div class="input-container">
+                    <label for="addressLine1"><i class="fas fa-map-marker-alt"></i> Address Line 1:</label>
+                    <input type="text" id="addressLine1" name="addressLine1" value="Emshir">
+                </div>
+                <div class="input-container">
+                    <label for="addressLine2"><i class="fas fa-city"></i> Address Line 2:</label>
+                    <input type="text" id="addressLine2" name="addressLine2" value="Fushe Kosove">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-container">
+                    <label for="city"><i class="fas fa-city"></i> City:</label>
+                    <input type="text" id="city" name="city" value="Fushe Kosove">
+                </div>
+                <div class="input-container">
+                    <label for="state"><i class="fas fa-map-marker-alt"></i> State/Province:</label>
+                    <input type="text" id="state" name="state" value="New York">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-container">
+                    <label for="zipCode"><i class="fas fa-map-marker-alt"></i> Zip Code:</label>
+                    <input type="text" id="zipCode" name="zipCode" value="12344">
+                </div>
+                <div class="input-container">
+                    <label for="country"><i class="fas fa-globe"></i> Country:</label>
+                    <input type="text" id="country" class="profile-input" list="countryList" placeholder="Search country...">
+                    <datalist id="countryList">
+                        <option value="USA">
+                        <option value="Canada">
+                        <option value="UK">
+                        <option value="Australia">
+                    </datalist>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-container">
+                    <label for="sameAsHomeAddress">Is Physical Home Address Same as Mailing</label>
+                    <input <input style="width: 10px;background-color: rgb(255, 255, 255);"type="checkbox" id="sameAsHomeAddress" onchange="copyHomeAddress()">
+                    
+                </div>
+                <div class="input-container">
+                    <label for="mailingAddressLine1"><i class="fas fa-city"></i> Mailing Address Line 1:</label>
+                    <input type="text" id="mailingAddressLine1" name="mailingAddressLine1" value="123 Queen St">
+                </div>
+                <div class="input-container">
+                    <label for="mailingAddressLine2"><i class="fas fa-city"></i> Mailing Address Line 2:</label>
+                    <input type="text" id="mailingAddressLine2" name="mailingAddressLine2" value="Apt 4B">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-container">
+                    <label for="mailingCity"><i class="fas fa-city"></i> Mailing City:</label>
+                    <input type="text" id="mailingCity" name="mailingCity" value="Queen">
+                </div>
+                <div class="input-container">
+                    <label for="mailingState"><i class="fas fa-map-marker-alt"></i> Mailing State/Province:</label>
+                    <input type="text" id="mailingState" name="mailingState" value="Rhode Island">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-container">
+                    <label for="mailingZipCode"><i class="fas fa-map-marker-alt"></i> Mailing Zip Code:</label>
+                    <input type="text" id="mailingZipCode" name="mailingZipCode" value="52400">
+                </div>
+                <div class="input-container">
+                    <label for="mailingCountry"><i class="fas fa-globe"></i> Mailing Country:</label>
+                    <input type="text" id="mailingCountry" name="mailingCountry" value="USA">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-container">
+                    <label for="languages"><i class="fas fa-language"></i> Languages Spoken Other Than English:</label>
+                    <input type="text" id="languages" class="profile-input" list="languageList"  placeholder="Search language...">
+                    <datalist id="languageList">
+                        <option value="French">
+                        <option value="German">
+                        <option value="Spanish">
+                        <option value="Albanian">
+                    </datalist>
+                </div>
+                <div class="input-container">
+                    <label for="emergencyContactName"><i class="fas fa-user"></i> Emergency Contact Name:</label>
+                    <input type="text" id="emergencyContactName" name="emergencyContactName" value="Agron">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-container">
+                    <label for="relationshipToApplicant"><i class="fas fa-user"></i> Relationship to Applicant:</label>
+                    <input type="text" id="relationshipToApplicant" name="relationshipToApplicant" value="Brother">
+                </div>
+                <div class="input-container">
+                    <label for="emergencyContactNumber"><i class="fas fa-phone"></i> Emergency Contact Number:</label>
+                    <input type="tel" id="emergencyContactNumber" name="emergencyContactNumber" value="565-468-4684">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-container">
+                    <label for="emergencyContactEmail"><i class="fas fa-envelope"></i> Emergency Contact Email:</label>
+                    <input type="email" id="emergencyContactEmail" name="emergencyContactEmail" value="jhgadjybwd@gmail.com">
+                </div>
+                <div class="input-container">
+                    <label for="primarySpecialty"><i class="fas fa-user-md"></i> Primary Specialty:</label>
+                    <input type="text" id="primarySpecialty" name="primarySpecialty" value="Cardiology">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-container">
+                    <label for="generalSurgery"><i class="fas fa-user-md"></i> General Surgery:</label>
+                    <input type="text" id="generalSurgery" name="generalSurgery" value="Yes">
+                </div>
+                <div class="input-container">
+                    <label for="secondarySpecialty"><i class="fas fa-user-md"></i> Secondary Specialty:</label>
+                    <input type="text" id="secondarySpecialty" name="secondarySpecialty" value="Not right now">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="input-container">
+                    <label for="workLegally"><i class="fas fa-calendar-alt"></i> Are you able to work legally in the USA:</label>
+                    <input type="text" id="workLegally" name="workLegally" value="Yes">
+                </div>
+                <div class="input-container">
+                    <label for="workAuthorization"><i class="fas fa-calendar-alt"></i> Work Authorization:</label>
+                    <input type="text" id="workAuthorization" name="workAuthorization" value="">
+                </div>
+            </div>
+            <div class="form-row">
+                <button type="submit">Save</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+function addPhoneField() {
+    const phoneFieldHTML = `
+        <div class="form-row">
+                    <div class="input-container">
+                <label for="otherPhone"><i class="fas fa-phone"></i> Other Phone:</label>
+                <input type="tel" id="otherPhone1" name="otherPhone" value="">
+            </div>
+        </div>`;
+    const phoneSection = document.getElementById('phoneSection');
+    phoneSection.insertAdjacentHTML('afterend', phoneFieldHTML);
+}
+function copyHomeAddress() {
+    const sameAsHomeAddressCheckbox = document.getElementById('sameAsHomeAddress');
+    const homeAddressLine1 = document.getElementById('addressLine1').value;
+    const mailingAddressLine1 = document.getElementById('mailingAddressLine1');
+    
+    if (sameAsHomeAddressCheckbox.checked) {
+        mailingAddressLine1.value = homeAddressLine1;
+        // Copy other home address fields to respective mailing address fields if needed
+    } else {
+        mailingAddressLine1.value = ''; // Clear the mailing address field if the checkbox is unchecked
+        // Clear other mailing address fields if needed
+    }
+}
+
+</script>
+
+            
+            <script>
+                document.addEventListener("DOMContentLoaded", function() {
+   const themeButton = document.querySelector('.theme-btn');
+   const sidebar = document.querySelector('aside');
+   const nav = document.querySelector('nav');
+
+   function moveThemeButtonToSidebar() {
+       if (themeButton && sidebar && !sidebar.contains(themeButton)) {
+           sidebar.appendChild(themeButton);
+           sidebar.style.position = "absolute"; // Ensure sidebar has a position set
+           themeButton.style.position = "absolute"; // Position the theme button absolutely
+           themeButton.style.bottom = "20px"; // Adjust bottom spacing as needed
+           themeButton.style.left = "50%"; // Center the button horizontally
+           themeButton.style.transform = "translateX(-50%)"; // Center the button horizontally
+       }
+   }
+
+   function toggleThemeButtonLocation() {
+       if (window.innerWidth < 768) {
+           moveThemeButtonToSidebar();
+       } else {
+           moveThemeButtonToNav();
+       }
+   }
+
+   toggleThemeButtonLocation(); // Move the theme button on page load
+
+   window.addEventListener('resize', function() {
+       toggleThemeButtonLocation(); // Move the theme button when the window is resized
+   });
+});
+
+               </script>
+               
+  
+        </main>
+        <footer>
+            <div class="footer-content">
+                <div class="footer-about">
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                      
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <p>Stay in touch</p>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                        <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                    </ul>
+                </div>
+                <div class="footer-legal">
+                    <p>&copy; Green Tech. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+        
+         <!-- END OF ASIDE -->
+         <script>document.addEventListener("click", function(event) {
+            var dropdownToggle = document.querySelector(".dropdown-toggle");
+            var dropdownContent = document.querySelector(".dropdown-content");
+        
+            if (event.target === dropdownToggle) {
+                dropdownContent.style.display = (dropdownContent.style.display === "block") ? "none" : "block";
+            } else {
+                dropdownContent.style.display = "none";
+            }
+        });</script>
+         <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.6.0/chart.min.js" integrity="sha512-GMGzUEevhWh8Tc/njS0bDpwgxdCJLQBWG3Z2Ct+JGOpVnEmjvNx6ts4v6A2XJf1HOrtOsfhv3hBKpK9kE5z8AQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+   <script src="js/main.js"></script>
+ </body>
+</html>

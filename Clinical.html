@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Portal</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4K1fwE3Gzux8B2fMHRkCzO1p4H2QCKyI8zWx4mQL1wXiST0cTjpfeXKZwKzoX3p/" crossorigin="anonymous">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+        :root {
+    --stroke-width: 2px;
+    --heart-width: 60px;
+    --transition-length: 1.2s;
+    --heart-color: #d32f2f;
+  }
+
+  .heart-container {
+    position: relative;
+    width: var(--heart-width);
+    height: calc(var(--heart-width) * 0.9);
+    overflow: hidden;
+    clip-path: url(#svgClip);
+    margin: 50px;
+  }
+
+  .heart-clip {
+    appearance: none;
+    margin: 0;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    position: absolute;
+    overflow: hidden;
+    z-index: 2;
+    cursor: pointer;
+  }
+
+  .heart-clip + .fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--heart-color);
+    clip-path: url(#svgClip);
+    transform: translateY(100%);
+    transition: transform var(--transition-length) cubic-bezier(.2, .6, .8, .4);
+  }
+
+  .heart-clip:checked + .fill {
+    transform: translateY(0);
+  }
+
+  .heart-stroke {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    fill: transparent;
+    stroke: var(--heart-color);
+    stroke-width: var(--stroke-width);
+  }
+
+  .waveShape {
+    animation-name: waveAction;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-duration: 1s;
+    fill: var(--heart-color);
+  }
+
+  @keyframes waveAction {
+    0% {
+      transform: translate(-175px, 0px);
+    }
+    100% {
+      transform: translate(0px, 0px);
+    }
+  }
+        .blur-text {
+            filter: blur(2px);
+        }
+
+        .non-clickable {
+            cursor: not-allowed;
+        }
+
+        .non-clickable:active {
+            animation: vibrate 0.2s linear infinite;
+        }
+
+        @keyframes vibrate {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            50% { transform: translateX(2px); }
+            75% { transform: translateX(-2px); }
+            100% { transform: translateX(2px); }
+        }
+
+    #heartButton1 .far.fa-heart {
+     color: rgb(16, 202, 72); /* Set the color of the heart */
+     background-color: transparent; /* Set background color to transparent */
+     border-color: rgb(0, 255, 64); /* Set border color to red */
+   }
+    /* Modal Styles */
+    .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: slide-down 0.4s ease-out;
+        }
+
+        @keyframes slide-down {
+            from {
+                transform: translateY(-200px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+        }
+
+        .modal-content .icon {
+            font-size: 60px;
+            color: #28a745;
+        }
+
+        .modal-content h2 {
+            margin: 15px 0;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .modal-content p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        #modalOkButton {
+            background: #28a745;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #modalOkButton:hover {
+            background: #218838;
+        }
+        /* Reset default margin and padding */
+/* Resetting default margin and padding */
+
+
+.containerclinical {
+            margin-bottom: 20px;
+        }
+
+        fieldset {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        legend {
+            font-size: 1.6em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .focus-areas, .clinical-areas, .procedures, .other-surgeries {
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        .capabilities-list, .procedure-list, .other-surgeries-list {
+            margin-left: 20px;
+        }
+
+        .capability-row, .procedure-row, .surgery-row {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        input[type="checkbox"] {
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        input[type="date"] {
+            margin-left: 10px;
+            padding: 8px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+
+        /* On focus style */
+        input[type="date"]:focus {
+            border-color: #007bff;
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);
+        }
+
+        /* Placeholder text */
+        input[type="date"]::placeholder {
+            color: #aaa;
+        }
+
+        /* Disable appearance in Safari */
+        input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+            display: none;
+        }
+
+        .form-row {
+            text-align: center;
+        }
+
+        .btn-save, .btn-save-continue {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            background-color: #007bff;
+            color: #fff;
+            margin-right: 10px;
+        }
+
+        .btn-save-continue {
+            background-color: #28a745;
+        }
+
+        .btn-save:hover, .btn-save-continue:hover {
+            background-color: #0056b3;
+        }
+        .small-button {
+    padding: 5px 10px;
+    font-size: 12px;
+    margin: 5px;
+    transition: none;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    transition: none;
+    animation: none;
+}
+
+    </style>
+</head>
+<style>
+  
+</style>
+<body>
+    <nav>
+        
+        <div class="container">
+            <h1>Logo</h1>
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="#">About Us</a>
+            </div>
+            <div class="profile-area">
+                <button id="menu-btn">
+                    <span class="material-icons">menu</span>
+                </button>
+                <div class="theme-btn">
+                    <span class="material-icons active">light_mode</span>
+                    <span class="material-icons">dark_mode</span>
+                </div>
+                <div class="profile">
+                    <div class="profile-photo">
+                        <img src="./images/f.png" alt="Profile Photo">
+                    </div>
+                    <h3>Albine Kqiku</h3>
+                    <span class="material-icons dropdown-toggle">
+                        expand_more
+                    </span>
+                    <div class="dropdown-content text-center">
+                        <!-- Dropdown content goes here -->
+                        <img class="smaller"src="images/prfdefault.jpeg" alt="Profile Photo">
+                        <a href="#">Speciality</a>
+                        <a href="setting.html">Profile</a>
+                        <a href="#">Setting</a>
+                        <a href="#">Log out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- END OF NAVBAR -->
+    <main>
+        <aside>
+            <button id="close-btn">
+                <span class="material-icons">close</span>
+            </button>
+            <div class="sidebar">
+                <div class="search-bar">
+                    <input type="search" placeholder="Search">
+                    <button type="button">
+                        <span class="material-icons">search</span>
+                    </button>
+                </div>
+                <br>
+                <a href="#" class="active">
+                    <span class="material-icons">dashboard</span>
+                    <h4>Dashboard</h4>
+                </a>
+                <div class="dropdown">
+                    <a href="#" class="dropbtn">
+                        <span class="material-icons">data_usage</span>
+                        <h4>Information</h4>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Personalinfo.html">
+                            <span class="fa fa-flag flag-green"></span> Personal
+                        </a>
+                        <a href="Educationinfo.html">
+                            <span class="fa fa-flag flag-red"></span> Education
+                        </a>
+                        <a href="update_info_Medicaleducation.html">
+                            <span class="fa fa-flag flag-orange"></span> Medical Education
+                        </a>
+                        <a href="update_info_gschool.html">
+                            <span class="fa fa-flag flag-orange"></span> Other Graduate School
+                        </a>
+                        <a href="Profile.html">
+                            <span class="fa fa-flag flag-orange"></span> Profile
+                        </a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="#" class="dropbtn ">
+                        <span class="material-icons">local_hospital</span>
+                        <h4>Hospital</h4>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Createhospital.html">
+                            <span class=""></span> Create Hospital
+                        </a>
+                    
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="#" class="dropbtn">
+                        <span class="material-icons">work</span>
+                        <h4>Job</h4>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Index2.html">
+                            <span class="material-icons">work_outline</span> Jobs
+                        </a>
+                
+                        <a href="CreateJobs.html">
+                            <span class="material-icons">create</span> Create Jobs
+                        </a>
+                    </div>
+                </div>
+               
+                <a href="#">
+                    <span class="material-icons">chat</span>
+                    <h4>Messages</h4>
+                </a>
+                <a href="#">
+                    <span class="material-icons">help_center</span>
+                    <h4>Help Center</h4>
+                </a>
+                <a href="#">
+                    <span class="material-icons">settings</span>
+                    <h4>Settings</h4>
+                </a>
+                <br>
+                <div class="sidebar-footer" style="padding-left: 30px;">
+                    <div class="profile">
+                        <div class="profile-photo">
+                            <img src="images/prfdefault.jpeg" alt="Profile Photo">
+                        </div>
+                        <h5>Albine Kqiku</h5>
+                        <div class="dropdown">
+                            <button onclick="toggleDropdown()" class="dropbtn"></button><span class="material-icons dropdown-toggle">
+                                expand_more
+                            </span>
+                          
+                            <div id="myDropdown" class="dropdown-content text-center">
+                                    <!-- Dropdown content goes here -->
+                                    <img class="smaller"src="images/prfdefault.jpeg" alt="Profile Photo">
+                                    <a href="#">Speciality</a>
+                                    <a href="setting.html">Profile</a>
+                                    <a href="#">Setting</a>
+                                    <a href="#">Log out</a>
+                                </div>
+                       
+                        
+                    </div>
+            </div>
+        </aside>
+        <section class="middle">
+            <div class="containerclinical">
+                <form>
+                    <fieldset>
+                        <legend>Clinical Capabilities - General Surgery</legend>
+                        <br>
+                    
+                        <br>
+                        <label for="username" style="text-align:left;"> Focus Areas:</label>
+                        <div class="permissions-content">
+                            <div class="select-buttons">
+                                <select id="availablePermissions" multiple size="4">
+                                    <option value="adult">Adult</option>
+                                    <option value="inpatient">Inpatient</option>
+                                    <option value="outpatientclinic">Outpatient Clinic</option>
+                                    <option value="outpatientsurgery">Outpatient Surgery</option>
+                                </select>
+                                <div class="buttons">
+                                    <button class="small-button" id="selectAllAvailablePermissions">Select All</button>
+                                    <button class="small-button" id="addPermission">Add &rarr;</button>
+                                    <button class="small-button" id="removePermission">&larr; Remove</button>
+                                </div>
+                            </div>
+                            <select id="selectedPermissions" name="selectedPermissions" multiple size="4"></select>
+                        </div>
+                  
+                        
+                        <div class="clinical-areas">
+                            <h3>Clinical Area/Procedure</h3>
+                            <div class="capabilities-list">
+                                <!-- Example rows -->
+                                <div class="capability-row">
+                                    <label for="generalSurgery">
+                                        <input type="checkbox" id="generalSurgery" name="generalSurgery"> General Surgery - Adult Cases Within the last 12 consecutive months
+                                    </label>
+                                    <input type="date" id="fromDate1" name="fromDate1" placeholder="From Date">
+                                    <input type="date" id="toDate1" name="toDate1" placeholder="To Date">
+                                </div>
+                                <div class="capability-row">
+                                    <label for="generalSurgeryPast">
+                                        <input type="checkbox" id="generalSurgeryPast" name="generalSurgeryPast"> General Surgery - Adult Cases (13-24 months)
+                                    </label>
+                                    <input type="date" id="fromDate2" name="fromDate2" placeholder="From Date">
+                                    <input type="date" id="toDate2" name="toDate2" placeholder="To Date">
+                                </div>
+                                <div class="capability-row">
+                                    <label for="pediatricCases">
+                                        <input type="checkbox" id="pediatricCases" name="pediatricCases"> Pediatric Cases - Within the last 12 consecutive months
+                                    </label>
+                                    <input type="date" id="fromDate3" name="fromDate3" placeholder="From Date">
+                                    <input type="date" id="toDate3" name="toDate3" placeholder="To Date">
+                                </div>
+                                <div class="capability-row">
+                                    <label for="pediatricCasesPast">
+                                        <input type="checkbox" id="pediatricCasesPast" name="pediatricCasesPast"> Pediatric Cases - Within the past 13-24 months
+                                    </label>
+                                    <input type="date" id="fromDate4" name="fromDate4" placeholder="From Date">
+                                    <input type="date" id="toDate4" name="toDate4" placeholder="To Date">
+                                </div>
+                                <!-- Additional rows can be added here -->
+                            </div>
+                        </div>
+                        
+                        <div class="procedures">
+                            <h3>Laparoscopic Surgery</h3>
+                            <div class="procedure-list">
+                                <!-- Example rows -->
+                                <div class="procedure-row">
+                                    <label for="cholecystectomy">
+                                        <input type="checkbox" id="cholecystectomy" name="cholecystectomy"> Cholecystectomy
+                                    </label>
+                                </div>
+                                <div class="procedure-row">
+                                    <label for="appendectomy">
+                                        <input type="checkbox" id="appendectomy" name="appendectomy"> Appendectomy
+                                    </label>
+                                </div>
+                                <div class="procedure-row">
+                                    <label for="colonSurgery">
+                                        <input type="checkbox" id="colonSurgery" name="colonSurgery"> Colon Surgery
+                                    </label>
+                                </div>
+                                <div class="procedure-row">
+                                    <label for="hernioplastyInguinal">
+                                        <input type="checkbox" id="hernioplastyInguinal" name="hernioplastyInguinal"> Hernioplasty - Inguinal
+                                    </label>
+                                </div>
+                                <div class="procedure-row">
+                                    <label for="hernioplastyVentral">
+                                        <input type="checkbox" id="hernioplastyVentral" name="hernioplastyVentral"> Hernioplasty - Ventral
+                                    </label>
+                                </div>
+                                <div class="procedure-row">
+                                    <label for="hernioplastyOther">
+                                        <input type="checkbox" id="hernioplastyOther" name="hernioplastyOther"> Hernioplasty - Other
+                                    </label>
+                                </div>
+                                <!-- Additional rows can be added here -->
+                            </div>
+                        </div>
+                        
+                        <div class="other-surgeries">
+                            <h3>Other General Surgeries</h3>
+                            <div class="other-surgeries-list">
+                                <!-- Example rows -->
+                                <div class="surgery-row">
+                                    <label for="headNeckSurgery">
+                                        <input type="checkbox" id="headNeckSurgery" name="headNeckSurgery"> Head/Neck Surgery (including thyroid)
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="chestPleuralProcedures">
+                                        <input type="checkbox" id="chestPleuralProcedures" name="chestPleuralProcedures"> Chest Wall/Pleural Procedures
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="breastSurgery">
+                                        <input type="checkbox" id="breastSurgery" name="breastSurgery"> Breast Surgery
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="gynecologicSurgery">
+                                        <input type="checkbox" id="gynecologicSurgery" name="gynecologicSurgery"> Obstetric and Gynecologic Surgery
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="csectionSurgery">
+                                        <input type="checkbox" id="csectionSurgery" name="csectionSurgery"> Obstetric and Gynecologic Surgery - C Section
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="dcSurgery">
+                                        <input type="checkbox" id="dcSurgery" name="dcSurgery"> Obstetric and Gynecologic Surgery - D & C
+                                    </label>
+                                </div> 
+                                <div class="surgery-row">
+                                    <label for="hysterectomySurgery">
+                                        <input type="checkbox" id="hysterectomySurgery" name="hysterectomySurgery"> Obstetric and Gynecologic Surgery - Hysterectomy
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="breastSurgery">
+                                        <input type="checkbox" id="adnexalSurgery" name="adnexalSurgery"> Obstetric and Gynecologic Surgery - Adnexal Surgery
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="liverSurgery">
+                                        <input type="checkbox" id="liverSurgery" name="liverSurgery"> Liver Surgery
+                                    </label>
+                                </div>
+
+
+
+      
+                                <div class="other-surgeries">
+                                    <h3>GI Endoscopy</h3>
+                                    <div class="other-surgeries-list">
+                       <div class="surgery-row">
+                                    <label for="laparotomiesSurgery">
+                                        <input type="checkbox" id="laparotomiesSurgery" name="laparotomiesSurgery">Laparotomies Vascular 
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="EGDsSurgery">
+                                        <input type="checkbox" id="EGDsSurgery" name="EGDsSurgery">Upper GI Endoscopy - EGDs
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="colonoscopySurgery">
+                                        <input type="checkbox" id="colonoscopySurgery" name="colonoscopySurgery">Lower GI Endoscopy - Colonoscopy
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="sigmoidoscopySurgery">
+                                        <input type="checkbox" id="sigmoidoscopySurgery" name="sigmoidoscopySurgery">Lower GI Endoscopy - Sigmoidoscopy
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="traumaSurgery">
+                                        <input type="checkbox" id="traumaSurgery" name="traumaSurgery"> Trauma Surgery
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="traumapatientSurgery">
+                                        <input type="checkbox" id="traumapatientSurgery" name="traumapatientSurgery">Non - Operative Management of a Trauma Patient*
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="laparotomiesSurgery">
+                                        <input type="checkbox" id="laparotomiesSurgery" name="laparotomiesSurgery"> Total Number of Laparotomies
+                                    </label>
+                                </div>
+</div></div>
+
+
+
+
+<div class="other-surgeries">
+    <h3>Laparotomies - Repair of Bowel</h3>
+    <div class="other-surgeries-list">
+<div class="surgery-row">
+    <label for="laparotomiesSurgery">
+        <input type="checkbox" id="laparotomiesSurgery" name="laparotomiesSurgery">Laparotomies - Solid Organs 
+    </label>
+</div>
+<div class="surgery-row">
+    <label for="laparotomieschestSurgery">
+        <input type="checkbox" id="laparotomieschestSurgery" name="laparotomieschestSurgery">Laparotomies - Chest 
+    </label>
+</div>
+<div class="surgery-row">
+    <label for="laparotomiesvascularSurgery">
+        <input type="checkbox" id="laparotomiesvascularSurgery" name="laparotomiesvascularSurgery">Laparotomies - Vascular 
+    </label>
+</div>
+                                <div class="surgery-row">
+                                    <label for="blunttraumaSurgery">
+                                        <input type="checkbox" id="blunttraumaSurgery" name="blunttraumaSurgery"> Blunt Trauma
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="bluntrepairSurgery">
+                                        <input type="checkbox" id="bluntrepairSurgery" name="bluntrepairSurgery"> Penetrating Blunt Repair
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="miscellaneousSurgery">
+                                        <input type="checkbox" id="miscellaneousSurgery" name="miscellaneousSurgery"> Miscellaneous
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="chestInsertionSurgery">
+                                        <input type="checkbox" id="chestInsertionSurgery" name="chestInsertionSurgery"> Chest Tube Insertion*
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="centralInsertionSurgery">
+                                        <input type="checkbox" id="centralInsertionSurgery" name="centralInsertionSurgery"> Central Line Insertion*
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="catheterSurgery">
+                                        <input type="checkbox" id="catheterSurgery" name="catheterSurgery"> PA Catheter Placement
+                                    </label>
+                                </div>
+
+                                <div class="surgery-row">
+                                    <label for="basicvascularSurgery">
+                                        <input type="checkbox" id="basicvascularSurgery" name="basicvascularSurgery"> Basic Vascular Surgery*
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="ventilationManagementSurgery">
+                                        <input type="checkbox" id="ventilationManagementSurgery" name="ventilationManagementSurgery"> Ventilation Management*
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="pediatricSurgery">
+                                        <input type="checkbox" id="pediatricSurgery" name="pediatricSurgery"> Pediatric Surgeries -  Bowel Resection
+                                 
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="umbilicalSurgery">
+                                        <input type="checkbox" id="umbilicalSurgery" name="umbilicalSurgery">Umbilical Defects
+                                    
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="herniaSurgery">
+                                        <input type="checkbox" id="herniaSurgery" name="herniaSurgery">Hernia Repairs
+                                    
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="woundSurgery">
+                                        <input type="checkbox" id="woundSurgery" name="woundSurgery">Wound Treatments -  Wound Care
+                                   
+                                    
+                                    </label>
+                                </div>
+
+                                <div class="surgery-row">
+                                    <label for="hyperbaricCertificationSurgeryyes">
+                                        <input type="checkbox" id="hyperbaricCertificationSurgeryyes" name="hyperbaricCertificationSurgeryyes">Hyperbaric Certification - Yes
+                                        
+                                    
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="hyperbaricCertificationSurgeryno">
+                                        <input type="checkbox" id="hyperbaricCertificationSurgeryno" name="hyperbaricCertificationSurgeryno">Hyperbaric Certification - No
+                                        
+                                    
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="sharpDebridementSurgery">
+                                        <input type="checkbox" id="sharpDebridementSurgery" name="sharpDebridementSurgery">Sharp Debridement/Skin Excision
+                                        
+                                    
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="burns">
+                                        <input type="checkbox" id="burns" name="burns"> Burns
+                                    </label>
+                                </div>
+                                <div class="surgery-row">
+                                    <label for="burnssplit">
+                                        <input type="checkbox" id="burnssplit" name="burnssplit"> Burns - Split Thickness Skin Graft
+                                    </label>
+                                </div>
+                                <!-- Additional rows can be added here -->
+                            </div>
+                            </div>
+                            </div>
+
+                        </div>
+                        
+                        <div class="form-row">
+                            <button type="submit" class="btn-submit">Save</button>
+                        </div>
+                    </fieldset>
+                </form>
+            </div>
+        </section>
+        <!-- END OF ASIDE -->
+
+
+        <!-- END OF MIDDLE -->
+        <!-- END OF RIGHT -->
+    </main>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const themeButton = document.querySelector('.theme-btn');
+            const sidebar = document.querySelector('aside');
+            const nav = document.querySelector('nav');
+
+            function moveThemeButtonToSidebar() {
+                if (themeButton && sidebar && !sidebar.contains(themeButton)) {
+                    sidebar.appendChild(themeButton);
+                    sidebar.style.position = "absolute"; // Ensure sidebar has a position set
+                    themeButton.style.position = "absolute"; // Position the theme button absolutely
+                    themeButton.style.bottom = "20px"; // Adjust bottom spacing as needed
+                    themeButton.style.left = "50%"; // Center the button horizontally
+                    themeButton.style.transform = "translateX(-50%)"; // Center the button horizontally
+                }
+            }
+
+            function toggleThemeButtonLocation() {
+                if (window.innerWidth < 768) {
+                    moveThemeButtonToSidebar();
+                } else {
+                    moveThemeButtonToNav();
+                }
+            }
+
+            toggleThemeButtonLocation(); // Move the theme button on page load
+
+            window.addEventListener('resize', function() {
+                toggleThemeButtonLocation(); // Move the theme button when the window is resized
+            });
+        });
+    </script>
+      <script>
+     
+        document.addEventListener("DOMContentLoaded", () => {
+            const heartButton = document.getElementById('heartButton2');
+            heartButton.addEventListener('click', () => {
+                const heartIcon = heartButton.querySelector('i');
+                heartIcon.classList.toggle('far');
+                heartIcon.classList.toggle('fas');
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const heartButton = document.getElementById('heartButton3');
+            heartButton.addEventListener('click', () => {
+                const heartIcon = heartButton.querySelector('i');
+                heartIcon.classList.toggle('far');
+                heartIcon.classList.toggle('fas');
+            });
+        });
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            const heartButton = document.getElementById('heartButton4');
+            heartButton.addEventListener('click', () => {
+                const heartIcon = heartButton.querySelector('i');
+                heartIcon.classList.toggle('far');
+                heartIcon.classList.toggle('fas');
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const heartButton = document.getElementById('heartButton5');
+            heartButton.addEventListener('click', () => {
+                const heartIcon = heartButton.querySelector('i');
+                heartIcon.classList.toggle('far');
+                heartIcon.classList.toggle('fas');
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const heartButton = document.getElementById('heartButton6');
+            heartButton.addEventListener('click', () => {
+                const heartIcon = heartButton.querySelector('i');
+                heartIcon.classList.toggle('far');
+                heartIcon.classList.toggle('fas');
+            });
+        });
+    </script>
+    <!-- END OF ASIDE -->
+    <!-- Footer -->
+ 
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                  
+                </ul>
+            </div>
+            <div class="footer-links">
+                <p>Stay in touch</p>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                    <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                </ul>
+            </div>
+            <div class="footer-legal">
+                <p>&copy; Green Tech. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+   
+    
+        <!-- END OF ASIDE -->
+        <script>
+      
+    document.addEventListener('DOMContentLoaded', function () {
+        const blurElements = document.querySelectorAll('.blur-text');
+
+        blurElements.forEach(element => {
+            blurText(element);
+        });
+
+        document.addEventListener("click", function(event) {
+            var dropdownToggle = document.querySelector(".dropdown-toggle");
+            var dropdownContent = document.querySelector(".dropdown-content");
+
+            if (event.target === dropdownToggle) {
+                dropdownContent.style.display = (dropdownContent.style.display === "block") ? "none" : "block";
+            } else {
+                dropdownContent.style.display = "none";
+            }
+        });
+
+        const observer = new MutationObserver(mutations => {
+            mutations.forEach(mutation => {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                    const element = mutation.target;
+                    if (!element.classList.contains('blur-text')) {
+                        element.textContent = "(text is encrypted)";
+                    }
+                }
+            });
+        });
+
+        blurElements.forEach(element => {
+            observer.observe(element, { attributes: true });
+        });
+    });
+
+    function blurText(element) {
+        const originalText = element.textContent;
+        const blurredText = generateBlurredText(originalText);
+        element.textContent = blurredText;
+    }
+
+    function generateBlurredText(text) {
+        const chars = text.split('');
+        let newText = '';
+
+        chars.forEach(char => {
+            // Replace letters and numbers with random Unicode characters
+            const charCode = char.charCodeAt(0);
+            if ((char >= 'A' && char <= 'Z') || (char >= 'a' && char <= 'z') || (char >= '0' && char <= '9')) {
+                newText += String.fromCharCode(Math.floor(Math.random() * (122 - 97 + 1)) + 97); // Random lowercase letter
+            } else {
+                newText += char;
+            }
+        });
+
+        return newText;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const heartButton = document.getElementById('heartButton1');
+        heartButton.addEventListener('click', () => {
+            const heartIcon = heartButton.querySelector('i');
+            heartIcon.classList.toggle('far');
+            heartIcon.classList.toggle('fas');
+        });
+    });
+        </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.6.0/chart.min.js" integrity="sha512-GMGzUEevhWh8Tc/njS0bDpwgxdCJLQBWG3Z2Ct+JGOpVnEmjvNx6ts4v6A2XJf1HOrtOsfhv3hBKpK9kE5z8AQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

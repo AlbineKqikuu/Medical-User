@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Front End Testim</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> 
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+  
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+  
+
+    .form-section {
+        margin-bottom: 20px;
+    }
+
+    .form-section h2 {
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+    }
+
+    .form-group {
+        flex: 1;
+        padding: 0 10px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+
+    textarea {
+        height: 100px;
+        resize: vertical;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        background-color: #007bff;
+        color: #fff;
+        font-size: 14px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+ 
+
+
+.dark-theme .form-section {
+    margin-bottom: 20px;
+}
+
+.dark-theme .form-section h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.dark-theme .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.dark-theme .form-group {
+    flex: 1;
+    padding: 0 10px;
+}
+
+.dark-theme .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #ddd; /* Lighter text color */
+}
+
+.dark-theme .form-group select,
+.dark-theme .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none; /* Darker border color */
+    border-radius: 4px;
+    background-color: #36373f; /* Dark background color */
+    color: #ddd; /* Lighter text color */
+}
+
+.dark-theme textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+
+.dark-theme button:hover {
+    background-color: #0056b3;
+}
+
+.dark-theme footer {
+    text-align: center;
+    margin-top: 20px;
+    padding: 20px 0;
+    background-color: #1e1e1e; /* Dark background color */
+    color: #ddd; /* Lighter text color */
+}
+.button-container {
+    text-align: center;
+}
+form {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="text"],input[type="date"],select,input[type="email"], input[type="url"], input[type="tel"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+    min-height: 100px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+textarea:focus {
+    border-color: #4CAF50;
+    outline: none;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+        input[type="submit"], button {
+            background-color: #007BB5;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+        input[type="submit"]:hover, button:hover {
+            background-color: #007BB5;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .button-group {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .button-group button {
+            background-color: #008CBA;
+        }
+        .button-group button:hover {
+            background-color: #007BB5;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            form {
+                padding: 15px;
+            }
+            .button-group {
+                display: flex;
+                flex-direction: column;
+            }
+            .button-group button {
+                margin-top: 10px;
+                margin-right: 0;
+            }
+        }
+
+
+        select {
+ 
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    width: 100%;
+    
+   
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    appearance: none; /* Remove default styling for select arrow in some browsers */
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23555"><path d="M7 10l5 5 5-5z"/></svg>') no-repeat right 10px center/15px; /* Arrow icon */
+
+}
+
+select:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+</style>
+    </head>
+    <body>
+        <nav>
+            <div class="container">
+                <h1>Logo</h1>
+                
+                <div class="links">
+                  
+                    <a href="#">Home</a>
+                    <a href="#">About Us</a>
+                
+               
+                </div>
+             
+                <div class="profile-area">
+                    
+                    <button id="menu-btn">
+                        <span class="material-icons">menu</span>
+                    </button>
+                    <div class="theme-btn">
+                        <span class="material-icons active">light_mode</span>
+                            <span class="material-icons">
+                                dark_mode
+                                </span>
+                    </div>
+                    
+                    <div class="profile">
+                        <div class="profile-photo">
+                            <img src="./images/f.png" alt="Profile Photo">
+                        </div>
+                        <h3>Albine Kqiku</h3>
+                        <span class="material-icons dropdown-toggle">
+                            expand_more
+                        </span>
+                        <div class="dropdown-content text-center">
+                            <!-- Dropdown content goes here -->
+                            <img class="smaller" src="images/prfdefault.jpeg" alt="Profile Photo">
+                            <a href="#">
+                                <span class="material-icons">work</span>
+                                Speciality
+                            </a>
+                            <a href="setting.html">
+                                <span class="material-icons">account_circle</span>
+                                Profile
+                            </a>
+                            <a href="#">
+                                <span class="material-icons">settings</span>
+                                Setting
+                            </a>
+                            <a href="#">
+                                <span class="material-icons">exit_to_app</span>
+                                Log out
+                            </a>
+                        </div>
+                    </div>
+                    
+
+                
+
+                    
+                    
+                  
+                </div>
+            </div>
+        </nav>
+        <!-- END OF NAVBAR -->
+        <main>
+            <aside>
+                <button id="close-btn">
+                    <span class="material-icons">close</span>
+                </button>
+                <div class="sidebar">
+                    <div class="search-bar">
+                        <input type="search" placeholder="Search">
+                        <button type="button">
+                            <span class="material-icons">search</span>
+                        </button>
+                    </div>
+                    <br>
+                    <a href="#" class="active">
+                        <span class="material-icons">dashboard</span>
+                        <h4>Dashboard</h4>
+                    </a>
+                    <div class="dropdown">
+                        <a href="#" class="dropbtn ">
+                            <span class="material-icons">data_usage</span>
+                            <h4>Information</h4>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="Personalinfo.html">
+                                <span class="fa fa-flag flag-green"></span> Personal
+                            </a>
+                            <a href="Educationinfo.html">
+                                <span class="fa fa-flag flag-red"></span> Education
+                            </a>
+                         
+                            <a href="update_info_Medicaleducation.html">
+                                <span class="fa fa-flag flag-orange"></span> Medical Education
+                            </a>
+                            <a href="update_info_gschool.html">
+                                <span class="fa fa-flag flag-orange"></span> Other Graduate School
+                            </a>
+                            <a href="Profile.html">
+                                <span class="fa fa-flag flag-orange"></span> Profile
+                            </a>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <a href="#" class="dropbtn ">
+                            <span class="material-icons">local_hospital</span>
+                            <h4>Hospital</h4>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="Createhospital.html">
+                                <span class=""></span> Create Hospital
+                            </a>
+                        
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <a href="#" class="dropbtn">
+                            <span class="material-icons">work</span>
+                            <h4>Job</h4>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="Index2.html">
+                                <span class="material-icons">work_outline</span> Jobs
+                            </a>
+                    
+                            <a href="CreateJobs.html">
+                                <span class="material-icons">create</span> Create Jobs
+                            </a>
+                        </div>
+                    </div>
+                   
+                    <a href="#">
+                        <span class="material-icons">chat</span>
+                        <h4>Messages</h4>
+                    </a>
+                    <a href="#">
+                        <span class="material-icons">help_center</span>
+                        <h4>Help Center</h4>
+                    </a>
+                    <a href="#">
+                        <span class="material-icons">settings</span>
+                        <h4>Settings</h4>
+                    </a>
+                    <br>
+                    <div class="sidebar-footer" style="padding-left: 30px;">
+                        <div class="profile">
+                            <div class="profile-photo">
+                                <img src="images/prfdefault.jpeg" alt="Profile Photo">
+                            </div>
+                            <h5>Albine Kqiku</h5>
+                            <div class="dropdown">
+                                <button onclick="toggleDropdown()" class="dropbtn"></button><span class="material-icons dropdown-toggle">
+                                    expand_more
+                                </span>
+                              
+                                <div id="myDropdown" class="dropdown-content text-center">
+                                        <!-- Dropdown content goes here -->
+                                        <img class="smaller"src="images/prfdefault.jpeg" alt="Profile Photo">
+                                        <a href="#">Speciality</a>
+                                        <a href="setting.html">Profile</a>
+                                        <a href="#">Setting</a>
+                                        <a href="#">Log out</a>
+                                    </div>
+                           
+                            
+                        </div>
+                   <!-- <div class="sidebar-footer">
+                        <div class="profile">
+                            <div class="profile-photo">
+                                <img src="./images/f.png" alt="Profile Photo">
+                            </div>
+                            <h5>Albine Kqiku</h5>
+                           
+                            
+                        </div>
+                    -->
+                </div>
+                </aside>
+                <script>
+                    document.addEventListener("DOMContentLoaded", function() {
+       const themeButton = document.querySelector('.theme-btn');
+       const sidebar = document.querySelector('aside');
+       const nav = document.querySelector('nav');
+    
+       function moveThemeButtonToSidebar() {
+           if (themeButton && sidebar && !sidebar.contains(themeButton)) {
+               sidebar.appendChild(themeButton);
+               sidebar.style.position = "absolute"; // Ensure sidebar has a position set
+               themeButton.style.position = "absolute"; // Position the theme button absolutely
+               themeButton.style.bottom = "20px"; // Adjust bottom spacing as needed
+               themeButton.style.left = "50%"; // Center the button horizontally
+               themeButton.style.transform = "translateX(-50%)"; // Center the button horizontally
+           }
+       }
+    
+       function toggleThemeButtonLocation() {
+           if (window.innerWidth < 768) {
+               moveThemeButtonToSidebar();
+           } else {
+               moveThemeButtonToNav();
+           }
+       }
+    
+       toggleThemeButtonLocation(); // Move the theme button on page load
+    
+       window.addEventListener('resize', function() {
+           toggleThemeButtonLocation(); // Move the theme button when the window is resized
+       });
+    });
+    
+                   </script>
+                
+          <!-- END OF ASIDE -->
+          <section class="middle">
+            <form id="referenceForm">
+                <div id="additionalReferences">
+                    <h2>Professional Reference Form</h2>
+                
+                    <div class="form-group">
+                        <label for="institution_name">Institution</label>
+                        <input type="text" id="institution_name" name="institution_name" value="Johns Hopkins Hospital">
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" value="Yanni Hatzaras">
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="position">Position/Relationship</label>
+                        <select id="position" name="position">
+                            <option value="Surgeon" selected>Surgeon</option>
+                            <option value="Physician">Physician</option>
+                            <option value="Nurse">Nurse</option>
+                            <option value="Administrator">Administrator</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="specialty">Specialty</label>
+                        <select id="specialty" name="specialty">
+                            <option value="General Surgery">General Surgery</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Neurology">Neurology</option>
+                            <option value="Dermatology">Dermatology</option>
+                            <!-- Add more options as needed -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="home_phone">Home/Cell Phone</label>
+                        <input type="tel" id="home_phone" name="home_phone" value="(###) ###-####">
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="work_phone">Work Phone</label>
+                        <input type="tel" id="work_phone" name="work_phone" value="203 435 0545">
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="fax">Fax</label>
+                        <input type="tel" id="fax" name="fax" value="(##|#) ###-####">
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" value="ihatzaras@gmail.com">
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address" value="Johns Hopkins Hospital">
+                    </div>
+                
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <select id="city" name="city">
+                            <option value="Baltimore">Baltimore</option>
+                            <option value="New York">New York</option>
+                            <option value="Los Angeles">Los Angeles</option>
+                            <option value="Chicago">Chicago</option>
+                            <!-- Add more options as needed -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <select id="state" name="state">
+                            <option value="AL">Alabama</option>
+                            <option value="AK">Alaska</option>
+                            <option value="AZ">Arizona</option>
+                            <option value="AR">Arkansas</option>
+                            <!-- Add more options as needed -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="zip">Zip Code</label>
+                        <input type="text" id="zip" name="zip" value="21287">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <select id="country" name="country">
+                            <option value="--None--">--None--</option>
+                            <option value="AF">Afghanistan</option>
+                            <option value="AL">Albania</option>
+                            <option value="DZ">Algeria</option>
+                            <option value="AS">American Samoa</option>
+                            <!-- Add more options as needed -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="worked_from">Worked With From (MM/YYYY)</label>
+                        <input type="date" id="worked_from" name="worked_from" value="2012-07">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="worked_to">Worked With To (MM/YYYY)</label>
+                        <input type="date" id="worked_to" name="worked_to" value="2013-07">
+                    </div>
+                
+                    <div class="form-group">
+                        <button type="button" id="addReferenceButton">Add Another Reference</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="explanation">If there are not at least 2 references in your specialty, please explain:</label>
+                        <textarea id="explanation" name="explanation"></textarea>
+                    </div>
+                
+                    <div class="button-group">
+                        <button type="button" id="saveAndContinueButton">Save & Continue</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+        
+</main>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+            
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const addReferenceButton = document.getElementById('addReferenceButton');
+        const additionalReferencesDiv = document.getElementById('additionalReferences');
+
+        let referenceIndex = 1; // Start index from 1 for the first reference form
+        
+        addReferenceButton.addEventListener('click', function() {
+            const newReferenceHtml = `
+                <section class="middle">
+            <form id="referenceForm">
+                <br>
+                <br>
+                <div class="additional-reference">
+                    <h2>Additional Reference</h2>
+                    
+                    <div class="form-group">
+                        <label for="institution_name_${referenceIndex}">Institution</label>
+                        <input type="text" id="institution_name_${referenceIndex}" name="institution_name_${referenceIndex}" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="name_${referenceIndex}">Name</label>
+                        <input type="text" id="name_${referenceIndex}" name="name_${referenceIndex}" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="position_${referenceIndex}">Position/Relationship</label>
+                        <select id="position_${referenceIndex}" name="position_${referenceIndex}">
+                            <option value="Surgeon">Surgeon</option>
+                            <option value="Physician">Physician</option>
+                            <option value="Nurse">Nurse</option>
+                            <option value="Administrator">Administrator</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="specialty_${referenceIndex}">Specialty</label>
+                        <select id="specialty_${referenceIndex}" name="specialty_${referenceIndex}">
+                            <option value="General Surgery">General Surgery</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Neurology">Neurology</option>
+                            <option value="Dermatology">Dermatology</option>
+                            <!-- Add more options as needed -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="home_phone_${referenceIndex}">Home/Cell Phone</label>
+                        <input type="tel" id="home_phone_${referenceIndex}" name="home_phone_${referenceIndex}" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="work_phone_${referenceIndex}">Work Phone</label>
+                        <input type="tel" id="work_phone_${referenceIndex}" name="work_phone_${referenceIndex}" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fax_${referenceIndex}">Fax</label>
+                        <input type="tel" id="fax_${referenceIndex}" name="fax_${referenceIndex}" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email_${referenceIndex}">Email</label>
+                        <input type="email" id="email_${referenceIndex}" name="email_${referenceIndex}" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address_${referenceIndex}">Address</label>
+                        <input type="text" id="address_${referenceIndex}" name="address_${referenceIndex}" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city_${referenceIndex}">City</label>
+                        <select id="city_${referenceIndex}" name="city_${referenceIndex}">
+                            <option value="Baltimore">Baltimore</option>
+                            <option value="New York">New York</option>
+                            <option value="Los Angeles">Los Angeles</option>
+                            <option value="Chicago">Chicago</option>
+                            <!-- Add more options as needed -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="state_${referenceIndex}">State</label>
+                        <select id="state_${referenceIndex}" name="state_${referenceIndex}">
+                            <option value="AL">Alabama</option>
+                            <option value="AK">Alaska</option>
+                            <option value="AZ">Arizona</option>
+                            <option value="AR">Arkansas</option>
+                            <!-- Add more options as needed -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="zip_${referenceIndex}">Zip Code</label>
+                        <input type="text" id="zip_${referenceIndex}" name="zip_${referenceIndex}" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="country_${referenceIndex}">Country</label>
+                        <select id="country_${referenceIndex}" name="country_${referenceIndex}">
+                            <option value="--None--">--None--</option>
+                            <option value="AF">Afghanistan</option>
+                            <option value="AL">Albania</option>
+                            <option value="DZ">Algeria</option>
+                            <option value="AS">American Samoa</option>
+                            <!-- Add more options as needed -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="worked_from_${referenceIndex}">Worked With From (MM/YYYY)</label>
+                        <input type="date" id="worked_from_${referenceIndex}" name="worked_from_${referenceIndex}" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="worked_to_${referenceIndex}">Worked With To (MM/YYYY)</label>
+                        <input type="date" id="worked_to_${referenceIndex}" name="worked_to_${referenceIndex}" value="">
+                    </div>
+                    
+                </div>
+                </form>
+                </section>
+            `;
+            
+            // Create a new div to hold the reference form
+            const newReferenceDiv = document.createElement('div');
+            newReferenceDiv.innerHTML = newReferenceHtml.trim();
+            
+            // Append the new reference form to the additionalReferencesDiv
+            additionalReferencesDiv.appendChild(newReferenceDiv.firstChild);
+            
+            // Increment referenceIndex for the next form
+            referenceIndex++;
+        });
+        
+        // Add event listener for Save & Continue button if needed
+        const saveAndContinueButton = document.querySelector('#referenceForm button[type="button"]');
+        saveAndContinueButton.addEventListener('click', function() {
+            // Your save functionality here
+            console.log('Save button clicked');
+        });
+    });
+</script>
+
+
+
+
+<footer>
+<div class="footer-content">
+<div class="footer-about">
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+      
+    </ul>
+</div>
+<div class="footer-links">
+    <p>Stay in touch</p>
+    <ul>
+        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+        <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+        <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+        <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+    </ul>
+</div>
+<div class="footer-legal">
+    <p>&copy; Green Tech. All Rights Reserved.</p>
+</div>
+</div>
+</footer>
+
+
+<!-- END OF ASIDE -->
+<script>document.addEventListener("click", function(event) {
+var dropdownToggle = document.querySelector(".dropdown-toggle");
+var dropdownContent = document.querySelector(".dropdown-content");
+
+if (event.target === dropdownToggle) {
+    dropdownContent.style.display = (dropdownContent.style.display === "block") ? "none" : "block";
+} else {
+    dropdownContent.style.display = "none";
+}
+});</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.6.0/chart.min.js" integrity="sha512-GMGzUEevhWh8Tc/njS0bDpwgxdCJLQBWG3Z2Ct+JGOpVnEmjvNx6ts4v6A2XJf1HOrtOsfhv3hBKpK9kE5z8AQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

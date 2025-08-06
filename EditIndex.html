@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Front End Testim</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> 
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <style>
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            text-align: left;
+        }
+        
+        .profile:hover .dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .material-icons {
+            margin-right: 8px;
+            font-size: 16px; /* Adjust this size as needed */
+        }
+        
+        .dropdown-content img.smaller {
+      text-align: center;
+        }
+
+        /* klass prej style css veq e shtojm marginen*/
+        .smaller {
+   margin-left: 50px;
+   width: 40px; /* Adjust this value as needed */
+   height: 30px; /* Adjust this value as needed */
+ }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <div class="container">
+                <h1>Logo</h1>
+                
+                <div class="links">
+                  
+                    <a href="#">Home</a>
+                    <a href="#">About Us</a>
+                
+               
+                </div>
+             
+                <div class="profile-area">
+                    
+                    <button id="menu-btn">
+                        <span class="material-icons">menu</span>
+                    </button>
+                    <div class="theme-btn">
+                        <span class="material-icons active">light_mode</span>
+                            <span class="material-icons">
+                                dark_mode
+                                </span>
+                    </div>
+                    
+                    <div class="profile">
+                        <div class="profile-photo">
+                            <img src="./images/f.png" alt="Profile Photo">
+                        </div>
+                        <h3>Albine Kqiku</h3>
+                        <span class="material-icons dropdown-toggle">
+                            expand_more
+                        </span>
+                        <div class="dropdown-content text-center">
+                            <!-- Dropdown content goes here -->
+                            <img class="smaller" src="images/prfdefault.jpeg" alt="Profile Photo">
+                            <a href="#">
+                                <span class="material-icons">work</span>
+                                Speciality
+                            </a>
+                            <a href="setting.html">
+                                <span class="material-icons">account_circle</span>
+                                Profile
+                            </a>
+                            <a href="#">
+                                <span class="material-icons">settings</span>
+                                Setting
+                            </a>
+                            <a href="#">
+                                <span class="material-icons">exit_to_app</span>
+                                Log out
+                            </a>
+                        </div>
+                    </div>
+                    
+
+                
+
+                    
+                    
+                  
+                </div>
+            </div>
+        </nav>
+        <!-- END OF NAVBAR -->
+        <main>
+            <aside>
+                <button id="close-btn">
+                    <span class="material-icons">close</span>
+                </button>
+                <div class="sidebar">
+                    <div class="search-bar">
+                        <input type="search" placeholder="Search">
+                        <button type="button">
+                            <span class="material-icons">search</span>
+                        </button>
+                    </div>
+                    <br>
+                    <a href="#" class="active">
+                        <span class="material-icons">dashboard</span>
+                        <h4>Dashboard</h4>
+                    </a>
+                    <div class="dropdown">
+                        <a href="#" class="dropbtn ">
+                            <span class="material-icons">data_usage</span>
+                            <h4>Information</h4>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="Personalinfo.html">
+                                <span class="fa fa-flag flag-green"></span> Personal
+                            </a>
+                            <a href="Educationinfo.html">
+                                <span class="fa fa-flag flag-red"></span> Education
+                            </a>
+                         
+                            <a href="update_info_Medicaleducation.html">
+                                <span class="fa fa-flag flag-orange"></span> Medical Education
+                            </a>
+                            <a href="update_info_gschool.html">
+                                <span class="fa fa-flag flag-orange"></span> Other Graduate School
+                            </a>
+                            <a href="Profile.html">
+                                <span class="fa fa-flag flag-orange"></span> Profile
+                            </a>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <a href="#" class="dropbtn ">
+                            <span class="material-icons">local_hospital</span>
+                            <h4>Hospital</h4>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="Createhospital.html">
+                                <span class=""></span> Create Hospital
+                            </a>
+                        
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <a href="#" class="dropbtn">
+                            <span class="material-icons">work</span>
+                            <h4>Job</h4>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="Index2.html">
+                                <span class="material-icons">work_outline</span> Jobs
+                            </a>
+                    
+                            <a href="CreateJobs.html">
+                                <span class="material-icons">create</span> Create Jobs
+                            </a>
+                        </div>
+                    </div>
+                   
+                    <a href="#">
+                        <span class="material-icons">chat</span>
+                        <h4>Messages</h4>
+                    </a>
+                    <a href="#">
+                        <span class="material-icons">help_center</span>
+                        <h4>Help Center</h4>
+                    </a>
+                    <a href="#">
+                        <span class="material-icons">settings</span>
+                        <h4>Settings</h4>
+                    </a>
+                    <br>
+                    <div class="sidebar-footer" style="padding-left: 30px;">
+                        <div class="profile">
+                            <div class="profile-photo">
+                                <img src="images/prfdefault.jpeg" alt="Profile Photo">
+                            </div>
+                            <h5>Albine Kqiku</h5>
+                            <div class="dropdown">
+                                <button onclick="toggleDropdown()" class="dropbtn"></button><span class="material-icons dropdown-toggle">
+                                    expand_more
+                                </span>
+                              
+                                <div id="myDropdown" class="dropdown-content text-center">
+                                        <!-- Dropdown content goes here -->
+                                        <img class="smaller"src="images/prfdefault.jpeg" alt="Profile Photo">
+                                        <a href="#">Speciality</a>
+                                        <a href="setting.html">Profile</a>
+                                        <a href="#">Setting</a>
+                                        <a href="#">Log out</a>
+                                    </div>
+                           
+                            
+                        </div>
+                   <!-- <div class="sidebar-footer">
+                        <div class="profile">
+                            <div class="profile-photo">
+                                <img src="./images/f.png" alt="Profile Photo">
+                            </div>
+                            <h5>Albine Kqiku</h5>
+                           
+                            
+                        </div>
+                    -->
+                </div>
+                </aside>
+                <script>
+                    document.addEventListener("DOMContentLoaded", function() {
+       const themeButton = document.querySelector('.theme-btn');
+       const sidebar = document.querySelector('aside');
+       const nav = document.querySelector('nav');
+    
+       function moveThemeButtonToSidebar() {
+           if (themeButton && sidebar && !sidebar.contains(themeButton)) {
+               sidebar.appendChild(themeButton);
+               sidebar.style.position = "absolute"; // Ensure sidebar has a position set
+               themeButton.style.position = "absolute"; // Position the theme button absolutely
+               themeButton.style.bottom = "20px"; // Adjust bottom spacing as needed
+               themeButton.style.left = "50%"; // Center the button horizontally
+               themeButton.style.transform = "translateX(-50%)"; // Center the button horizontally
+           }
+       }
+    
+       function toggleThemeButtonLocation() {
+           if (window.innerWidth < 768) {
+               moveThemeButtonToSidebar();
+           } else {
+               moveThemeButtonToNav();
+           }
+       }
+    
+       toggleThemeButtonLocation(); // Move the theme button on page load
+    
+       window.addEventListener('resize', function() {
+           toggleThemeButtonLocation(); // Move the theme button when the window is resized
+       });
+    });
+    
+                   </script>
+                
+          <!-- END OF ASIDE -->
+<section class="middle">
+  
+    <div class="table-container">
+        <table>
+            <div class="text-center">
+            <h2 >Welcome </h2>
+            <h1>Clients Dashboard</h1>
+            <h5>Kqikualbine@gmail.com </h5>
+        </div>
+            <hr>
+            <h3>User Information </h3>
+            <br>
+            <thead>
+                <tr>
+                    <th>UserID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Is Active</th>
+                    <th>Email</th>
+                    <th>Username</th>
+                    <th>Last Login</th>
+                </tr>
+            </thead>
+            <tbody id="tableHeaderr">
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="success">Yes</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+                <tr>
+                    <td>12345</td>
+                    <td>Albine</td>
+                    <td>Kqiku</td>
+                    <td class="danger">No</td>
+                    <td>kqikualbine@gmail.com.com</td>
+                    <td>albine_kqiku</td>        
+                    <td>2024-04-24 08:30:00</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+ 
+</section>
+
+        </main>
+    
+        <br>
+        <br>
+   <br>
+   <br>
+   <br>
+   <br>
+ 
+ <footer>
+    <div class="footer-content">
+        <div class="footer-about">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+              
+            </ul>
+        </div>
+        <div class="footer-links">
+            <p>Stay in touch</p>
+            <ul>
+                <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+            </ul>
+        </div>
+        <div class="footer-legal">
+            <p>&copy; Green Tech. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+<script>document.addEventListener("DOMContentLoaded", function() {
+    const tableHeader = document.getElementById("tableHeaderr");
+    tableHeader.addEventListener("click", function() {
+        window.location.href = "EditUserData.html";
+    });
+});
+</script>
+
+    <!-- END OF ASIDE -->
+    <script>document.addEventListener("click", function(event) {
+        var dropdownToggle = document.querySelector(".dropdown-toggle");
+        var dropdownContent = document.querySelector(".dropdown-content");
+    
+        if (event.target === dropdownToggle) {
+            dropdownContent.style.display = (dropdownContent.style.display === "block") ? "none" : "block";
+        } else {
+            dropdownContent.style.display = "none";
+        }
+    });</script>
+   
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.6.0/chart.min.js" integrity="sha512-GMGzUEevhWh8Tc/njS0bDpwgxdCJLQBWG3Z2Ct+JGOpVnEmjvNx6ts4v6A2XJf1HOrtOsfhv3hBKpK9kE5z8AQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

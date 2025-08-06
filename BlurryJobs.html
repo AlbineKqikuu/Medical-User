@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Portal</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4K1fwE3Gzux8B2fMHRkCzO1p4H2QCKyI8zWx4mQL1wXiST0cTjpfeXKZwKzoX3p/" crossorigin="anonymous">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+    --stroke-width: 2px;
+    --heart-width: 60px;
+    --transition-length: 1.2s;
+    --heart-color: #d32f2f;
+  }
+
+  .heart-container {
+    position: relative;
+    width: var(--heart-width);
+    height: calc(var(--heart-width) * 0.9);
+    overflow: hidden;
+    clip-path: url(#svgClip);
+    margin: 50px;
+  }
+
+  .heart-clip {
+    appearance: none;
+    margin: 0;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    position: absolute;
+    overflow: hidden;
+    z-index: 2;
+    cursor: pointer;
+  }
+
+  .heart-clip + .fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--heart-color);
+    clip-path: url(#svgClip);
+    transform: translateY(100%);
+    transition: transform var(--transition-length) cubic-bezier(.2, .6, .8, .4);
+  }
+
+  .heart-clip:checked + .fill {
+    transform: translateY(0);
+  }
+
+  .heart-stroke {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    fill: transparent;
+    stroke: var(--heart-color);
+    stroke-width: var(--stroke-width);
+  }
+
+  .waveShape {
+    animation-name: waveAction;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-duration: 1s;
+    fill: var(--heart-color);
+  }
+
+  @keyframes waveAction {
+    0% {
+      transform: translate(-175px, 0px);
+    }
+    100% {
+      transform: translate(0px, 0px);
+    }
+  }
+        .blur-text {
+            filter: blur(2px);
+        }
+
+        .non-clickable {
+            cursor: not-allowed;
+        }
+
+        .non-clickable:active {
+            animation: vibrate 0.2s linear infinite;
+        }
+
+        @keyframes vibrate {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            50% { transform: translateX(2px); }
+            75% { transform: translateX(-2px); }
+            100% { transform: translateX(2px); }
+        }
+button {
+      border: none;
+      background: none;
+      font-size: 24px;
+      color: #8bc34a;
+      cursor: pointer;
+      transition: 0.5s;
+    }
+    
+    button:hover {
+      color: #4CAF50;
+      transform: rotate(22deg);
+    }
+    #heartButton1 .far.fa-heart {
+     color: rgb(16, 202, 72); /* Set the color of the heart */
+     background-color: transparent; /* Set background color to transparent */
+     border-color: rgb(0, 255, 64); /* Set border color to red */
+   }
+    /* Modal Styles */
+    .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: slide-down 0.4s ease-out;
+        }
+
+        @keyframes slide-down {
+            from {
+                transform: translateY(-200px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+        }
+
+        .modal-content .icon {
+            font-size: 60px;
+            color: #28a745;
+        }
+
+        .modal-content h2 {
+            margin: 15px 0;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .modal-content p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        #modalOkButton {
+            background: #28a745;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #modalOkButton:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        
+        <div class="container">
+            <h1>Logo</h1>
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="#">About Us</a>
+            </div>
+            <div class="profile-area">
+                <button id="menu-btn">
+                    <span class="material-icons">menu</span>
+                </button>
+                <div class="theme-btn">
+                    <span class="material-icons active">light_mode</span>
+                    <span class="material-icons">dark_mode</span>
+                </div>
+                <div class="profile">
+                    <div class="profile-photo">
+                        <img src="./images/f.png" alt="Profile Photo">
+                    </div>
+                    <h3>Albine Kqiku</h3>
+                    <span class="material-icons dropdown-toggle">
+                        expand_more
+                    </span>
+                    <div class="dropdown-content text-center">
+                        <!-- Dropdown content goes here -->
+                        <img class="smaller"src="images/prfdefault.jpeg" alt="Profile Photo">
+                        <a href="#">Speciality</a>
+                        <a href="setting.html">Profile</a>
+                        <a href="#">Setting</a>
+                        <a href="#">Log out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- END OF NAVBAR -->
+    <main>
+        <aside>
+            <button id="close-btn">
+                <span class="material-icons">close</span>
+            </button>
+            <div class="sidebar">
+                <div class="search-bar">
+                    <input type="search" placeholder="Search">
+                    <button type="button">
+                        <span class="material-icons">search</span>
+                    </button>
+                </div>
+                <br>
+                <a href="#" class="active">
+                    <span class="material-icons">dashboard</span>
+                    <h4>Dashboard</h4>
+                </a>
+                <div class="dropdown">
+                    <a href="#" class="dropbtn">
+                        <span class="material-icons">data_usage</span>
+                        <h4>Information</h4>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Personalinfo.html">
+                            <span class="fa fa-flag flag-green"></span> Personal
+                        </a>
+                        <a href="Educationinfo.html">
+                            <span class="fa fa-flag flag-red"></span> Education
+                        </a>
+                        <a href="update_info_Medicaleducation.html">
+                            <span class="fa fa-flag flag-orange"></span> Medical Education
+                        </a>
+                        <a href="update_info_gschool.html">
+                            <span class="fa fa-flag flag-orange"></span> Other Graduate School
+                        </a>
+                        <a href="Profile.html">
+                            <span class="fa fa-flag flag-orange"></span> Profile
+                        </a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="#" class="dropbtn ">
+                        <span class="material-icons">local_hospital</span>
+                        <h4>Hospital</h4>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Createhospital.html">
+                            <span class=""></span> Create Hospital
+                        </a>
+                    
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="#" class="dropbtn">
+                        <span class="material-icons">work</span>
+                        <h4>Job</h4>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Index2.html">
+                            <span class="material-icons">work_outline</span> Jobs
+                        </a>
+                
+                        <a href="CreateJobs.html">
+                            <span class="material-icons">create</span> Create Jobs
+                        </a>
+                    </div>
+                </div>
+               
+                <a href="#">
+                    <span class="material-icons">chat</span>
+                    <h4>Messages</h4>
+                </a>
+                <a href="#">
+                    <span class="material-icons">help_center</span>
+                    <h4>Help Center</h4>
+                </a>
+                <a href="#">
+                    <span class="material-icons">settings</span>
+                    <h4>Settings</h4>
+                </a>
+                <br>
+                <div class="sidebar-footer" style="padding-left: 30px;">
+                    <div class="profile">
+                        <div class="profile-photo">
+                            <img src="images/prfdefault.jpeg" alt="Profile Photo">
+                        </div>
+                        <h5>Albine Kqiku</h5>
+                        <div class="dropdown">
+                            <button onclick="toggleDropdown()" class="dropbtn"></button><span class="material-icons dropdown-toggle">
+                                expand_more
+                            </span>
+                          
+                            <div id="myDropdown" class="dropdown-content text-center">
+                                    <!-- Dropdown content goes here -->
+                                    <img class="smaller"src="images/prfdefault.jpeg" alt="Profile Photo">
+                                    <a href="#">Speciality</a>
+                                    <a href="setting.html">Profile</a>
+                                    <a href="#">Setting</a>
+                                    <a href="#">Log out</a>
+                                </div>
+                       
+                        
+                    </div>
+            </div>
+        </aside>
+        <!-- END OF ASIDE -->
+     <section class="middle">
+      
+      <div class="cards-container">
+<div class="card">
+
+  <div class="img-avatar">
+    <svg fill="#ffffff" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve" width="40px" height="40px" stroke="#ffffff"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="M437.021,74.979C388.669,26.628,324.381,0,256,0S123.33,26.627,74.979,74.979C26.628,123.331,0,187.619,0,256 s26.627,132.67,74.979,181.021S187.619,512,256,512s132.67-26.627,181.021-74.979S512,324.381,512,256 S485.373,123.33,437.021,74.979z M425.824,425.824c-45.361,45.36-105.672,70.341-169.824,70.341s-124.462-24.981-169.824-70.341 C40.816,380.462,15.835,320.152,15.835,256S40.816,131.538,86.176,86.176C131.538,40.816,191.848,15.835,256,15.835 s124.462,24.981,169.824,70.341c45.36,45.361,70.341,105.672,70.341,169.824S471.184,380.462,425.824,425.824z"></path> </g> </g> <g> <g> <path d="M327.258,184.742V95.01H184.742v89.732H95.01v142.516h89.732v89.732h142.516v-89.732h89.732V184.742H327.258z M401.155,311.423h-89.732v89.732H200.577v-89.732h-89.732V200.577h89.732v-89.732h110.845v89.732h89.732V311.423z"></path> </g> </g> <g> <g> <rect x="245.443" y="42.227" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="245.443" y="453.938" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="39.588" y="248.082" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="451.299" y="248.082" width="21.113" height="15.835"></rect> </g> </g> </g>
+    </svg>
+  </div>
+  <div class="card-text">
+    <div class="portada" style="background-image: url('images/h1.jpg');"></div>
+   
+    <div class="title-total">   
+      <!--<div class="title">Hospital</div>-->
+      <div class="text-center blur-text"><b>Salary</b>&emsp;1200 - 1400$</div>
+      <h2 class="blur-text">Test Test</h2>
+  
+  <div class="desc blur-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod semper est, nec congue nisl consequat sit amet. Ut vestibulum lobortis ipsum.</div>
+  <div class="actions">
+    <button id="heartButton1"><i class="far fa-heart"></i></button>
+    <!--<button><i class="far fa-envelope"></i></button>-->
+
+    <a href="#" class="non-clickable lastbutton" onclick="showErrorMessage()">Apply</a>
+    
+   
+    
+  </div></div>
+ 
+  </div>
+ 
+</div>
+
+
+<div class="card ">
+    <div class="ribbon ribbon-top-left"><span>New</span></div>
+  <div class="img-avatar">
+    <svg fill="#ffffff" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve" width="40px" height="40px" stroke="#ffffff"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="M437.021,74.979C388.669,26.628,324.381,0,256,0S123.33,26.627,74.979,74.979C26.628,123.331,0,187.619,0,256 s26.627,132.67,74.979,181.021S187.619,512,256,512s132.67-26.627,181.021-74.979S512,324.381,512,256 S485.373,123.33,437.021,74.979z M425.824,425.824c-45.361,45.36-105.672,70.341-169.824,70.341s-124.462-24.981-169.824-70.341 C40.816,380.462,15.835,320.152,15.835,256S40.816,131.538,86.176,86.176C131.538,40.816,191.848,15.835,256,15.835 s124.462,24.981,169.824,70.341c45.36,45.361,70.341,105.672,70.341,169.824S471.184,380.462,425.824,425.824z"></path> </g> </g> <g> <g> <path d="M327.258,184.742V95.01H184.742v89.732H95.01v142.516h89.732v89.732h142.516v-89.732h89.732V184.742H327.258z M401.155,311.423h-89.732v89.732H200.577v-89.732h-89.732V200.577h89.732v-89.732h110.845v89.732h89.732V311.423z"></path> </g> </g> <g> <g> <rect x="245.443" y="42.227" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="245.443" y="453.938" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="39.588" y="248.082" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="451.299" y="248.082" width="21.113" height="15.835"></rect> </g> </g> </g>
+    </svg>
+  </div>
+  <div class="card-text">
+    <div class="portada" style="background-image: url('images/h2.jpg');"></div>
+   
+    <div class="title-total">   
+        <div class="text-center blur-text"><b>Salary</b>&emsp;2000 - 2400$</div>
+
+      <h2 class="blur-text">Test Test</h2>
+  
+  <div class="desc blur-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod semper est, nec congue nisl consequat sit amet. Ut vestibulum lobortis ipsum.</div>
+  <div class="actions">
+    <button id="heartButton1"><i class="far fa-heart"></i></button>
+    <!--<button><i class="far fa-envelope"></i></button>-->
+    <a href="#" class="non-clickable lastbutton" onclick="showErrorMessage()">Apply</a>
+   
+    
+  </div></div>
+ 
+  </div>
+ 
+</div>
+<div class="card">
+  <div class="img-avatar">
+    <svg fill="#ffffff" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve" width="40px" height="40px" stroke="#ffffff"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="M437.021,74.979C388.669,26.628,324.381,0,256,0S123.33,26.627,74.979,74.979C26.628,123.331,0,187.619,0,256 s26.627,132.67,74.979,181.021S187.619,512,256,512s132.67-26.627,181.021-74.979S512,324.381,512,256 S485.373,123.33,437.021,74.979z M425.824,425.824c-45.361,45.36-105.672,70.341-169.824,70.341s-124.462-24.981-169.824-70.341 C40.816,380.462,15.835,320.152,15.835,256S40.816,131.538,86.176,86.176C131.538,40.816,191.848,15.835,256,15.835 s124.462,24.981,169.824,70.341c45.36,45.361,70.341,105.672,70.341,169.824S471.184,380.462,425.824,425.824z"></path> </g> </g> <g> <g> <path d="M327.258,184.742V95.01H184.742v89.732H95.01v142.516h89.732v89.732h142.516v-89.732h89.732V184.742H327.258z M401.155,311.423h-89.732v89.732H200.577v-89.732h-89.732V200.577h89.732v-89.732h110.845v89.732h89.732V311.423z"></path> </g> </g> <g> <g> <rect x="245.443" y="42.227" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="245.443" y="453.938" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="39.588" y="248.082" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="451.299" y="248.082" width="21.113" height="15.835"></rect> </g> </g> </g>
+    </svg>
+  </div>
+  <div class="card-text">
+    <div class="portada" style="background-image: url('images/h3.jpg');"></div>
+   
+    <div class="title-total">   
+        <div class="text-center blur-text"><b>Salary</b>&emsp;1000 - 1200$</div>
+      <h2 class="blur-text">Test Test</h2>
+  
+  <div class="desc blur-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod semper est, nec congue nisl consequat sit amet. Ut vestibulum lobortis ipsum.</div>
+  <div class="actions">
+    <button id="heartButton3"><i class="far fa-heart"></i></button>
+    <!--<button><i class="far fa-envelope"></i></button>-->
+    <a href="#" class="non-clickable lastbutton" onclick="showErrorMessage()">Apply</a>
+   
+    
+  </div></div>
+ 
+  </div>
+ 
+</div>
+<div class="card">
+  <div class="img-avatar">
+    
+      <svg fill="#ffffff" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve" width="40px" height="40px" stroke="#ffffff"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="M437.021,74.979C388.669,26.628,324.381,0,256,0S123.33,26.627,74.979,74.979C26.628,123.331,0,187.619,0,256 s26.627,132.67,74.979,181.021S187.619,512,256,512s132.67-26.627,181.021-74.979S512,324.381,512,256 S485.373,123.33,437.021,74.979z M425.824,425.824c-45.361,45.36-105.672,70.341-169.824,70.341s-124.462-24.981-169.824-70.341 C40.816,380.462,15.835,320.152,15.835,256S40.816,131.538,86.176,86.176C131.538,40.816,191.848,15.835,256,15.835 s124.462,24.981,169.824,70.341c45.36,45.361,70.341,105.672,70.341,169.824S471.184,380.462,425.824,425.824z"></path> </g> </g> <g> <g> <path d="M327.258,184.742V95.01H184.742v89.732H95.01v142.516h89.732v89.732h142.516v-89.732h89.732V184.742H327.258z M401.155,311.423h-89.732v89.732H200.577v-89.732h-89.732V200.577h89.732v-89.732h110.845v89.732h89.732V311.423z"></path> </g> </g> <g> <g> <rect x="245.443" y="42.227" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="245.443" y="453.938" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="39.588" y="248.082" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="451.299" y="248.082" width="21.113" height="15.835"></rect> </g> </g> </g>
+       </svg>
+  </div>
+  <div class="card-text">
+    <div class="portada" style="background-image: url('images/h2.jpg');"></div>
+    <div class="title-total">   
+        <div class="text-center blur-text">Salary &emsp; 1200$</div>
+      <h2 class="blur-text">Test Test</h2>
+  
+  <div class="desc blur-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod semper est, nec congue nisl consequat sit amet. Ut vestibulum lobortis ipsum.</div>
+  <div class="actions">
+    <button id="heartButton4"><i class="far fa-heart"></i></button>
+    <!--<button><i class="far fa-envelope"></i></button>-->
+    <a href="#" class="non-clickable lastbutton" onclick="showErrorMessage()">Apply</a>
+  </div></div>
+ 
+  </div>
+  
+
+  
+</div>
+
+<div class="card">
+  <div class="img-avatar">
+    <svg fill="#ffffff" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve" width="40px" height="40px" stroke="#ffffff"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="M437.021,74.979C388.669,26.628,324.381,0,256,0S123.33,26.627,74.979,74.979C26.628,123.331,0,187.619,0,256 s26.627,132.67,74.979,181.021S187.619,512,256,512s132.67-26.627,181.021-74.979S512,324.381,512,256 S485.373,123.33,437.021,74.979z M425.824,425.824c-45.361,45.36-105.672,70.341-169.824,70.341s-124.462-24.981-169.824-70.341 C40.816,380.462,15.835,320.152,15.835,256S40.816,131.538,86.176,86.176C131.538,40.816,191.848,15.835,256,15.835 s124.462,24.981,169.824,70.341c45.36,45.361,70.341,105.672,70.341,169.824S471.184,380.462,425.824,425.824z"></path> </g> </g> <g> <g> <path d="M327.258,184.742V95.01H184.742v89.732H95.01v142.516h89.732v89.732h142.516v-89.732h89.732V184.742H327.258z M401.155,311.423h-89.732v89.732H200.577v-89.732h-89.732V200.577h89.732v-89.732h110.845v89.732h89.732V311.423z"></path> </g> </g> <g> <g> <rect x="245.443" y="42.227" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="245.443" y="453.938" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="39.588" y="248.082" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="451.299" y="248.082" width="21.113" height="15.835"></rect> </g> </g> </g>
+    </svg>
+  </div>
+  <div class="card-text">
+    <div class="portada" style="background-image: url('images/h1.jpg');"></div>
+    <div class="title-total">   
+        <div class="text-center blur-text">Salary &emsp;1200$</div>
+      <h2 class="blur-text">Test Test</h2>
+  
+  <div class="desc blur-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod semper est, nec congue nisl consequat sit amet. Ut vestibulum lobortis ipsum.</div>
+  <div class="actions">
+    <button id="heartButton5"><i class="far fa-heart"></i></button>
+    <!--<button><i class="far fa-envelope"></i></button>-->
+    <a href="#" class="non-clickable lastbutton" onclick="showErrorMessage()">Apply</a>
+</div></div>
+
+</div>
+</div>
+
+<div id="error-message" class="error-message" style="display: none;">You are not verified to apply.</div>
+
+<style>
+    
+    .error-message {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #f44336;
+    padding: 10px;
+    border-radius: 5px;
+    color: #fff;
+    z-index: 9999;
+  }
+
+  .error-message::before {
+    content: "⚠ ";
+  }
+  </style>
+<script>
+    function showErrorMessage() {
+      var errorMessage = document.getElementById('error-message');
+      errorMessage.style.display = 'block';
+      setTimeout(function() {
+        errorMessage.style.display = 'none';
+      }, 3000); // 3000 milliseconds = 3 seconds
+    }
+    </script>
+    
+ 
+<div class="card">
+    <div class="box">
+        <div class="ribbon ribbon-top-left"><span>New</span></div>
+        
+      
+  <div class="img-avatar">
+    
+      <svg fill="#ffffff" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve" width="40px" height="40px" stroke="#ffffff"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="M437.021,74.979C388.669,26.628,324.381,0,256,0S123.33,26.627,74.979,74.979C26.628,123.331,0,187.619,0,256 s26.627,132.67,74.979,181.021S187.619,512,256,512s132.67-26.627,181.021-74.979S512,324.381,512,256 S485.373,123.33,437.021,74.979z M425.824,425.824c-45.361,45.36-105.672,70.341-169.824,70.341s-124.462-24.981-169.824-70.341 C40.816,380.462,15.835,320.152,15.835,256S40.816,131.538,86.176,86.176C131.538,40.816,191.848,15.835,256,15.835 s124.462,24.981,169.824,70.341c45.36,45.361,70.341,105.672,70.341,169.824S471.184,380.462,425.824,425.824z"></path> </g> </g> <g> <g> <path d="M327.258,184.742V95.01H184.742v89.732H95.01v142.516h89.732v89.732h142.516v-89.732h89.732V184.742H327.258z M401.155,311.423h-89.732v89.732H200.577v-89.732h-89.732V200.577h89.732v-89.732h110.845v89.732h89.732V311.423z"></path> </g> </g> <g> <g> <rect x="245.443" y="42.227" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="245.443" y="453.938" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="39.588" y="248.082" width="21.113" height="15.835"></rect> </g> </g> <g> <g> <rect x="451.299" y="248.082" width="21.113" height="15.835"></rect> </g> </g> </g>
+       </svg>
+  </div>
+  <div class="card-text">
+    <div class="portada" style="background-image: url('images/h3.jpg');"></div>
+    <div class="title-total">   
+        <div class="text-center blur-text">Salary &emsp;1200$</div>
+      <h2 class="blur-text">Test Test</h2>
+  
+  <div class="desc blur-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod semper est, nec congue nisl consequat sit amet. Ut vestibulum lobortis ipsum.</div>
+  <div class="actions">
+    <button id="heartButton6"><i class="far fa-heart"></i></button>
+    <!--<button><i class="far fa-envelope"></i></button>-->
+    <a href="#" class="non-clickable lastbutton" onclick="showErrorMessage()">Apply</a>
+  </div></div>
+ 
+  </div>
+</div>
+ 
+  
+</div>
+</div>
+
+
+
+</section>
+
+        <!-- END OF MIDDLE -->
+        <!-- END OF RIGHT -->
+    </main>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const themeButton = document.querySelector('.theme-btn');
+            const sidebar = document.querySelector('aside');
+            const nav = document.querySelector('nav');
+
+            function moveThemeButtonToSidebar() {
+                if (themeButton && sidebar && !sidebar.contains(themeButton)) {
+                    sidebar.appendChild(themeButton);
+                    sidebar.style.position = "absolute"; // Ensure sidebar has a position set
+                    themeButton.style.position = "absolute"; // Position the theme button absolutely
+                    themeButton.style.bottom = "20px"; // Adjust bottom spacing as needed
+                    themeButton.style.left = "50%"; // Center the button horizontally
+                    themeButton.style.transform = "translateX(-50%)"; // Center the button horizontally
+                }
+            }
+
+            function toggleThemeButtonLocation() {
+                if (window.innerWidth < 768) {
+                    moveThemeButtonToSidebar();
+                } else {
+                    moveThemeButtonToNav();
+                }
+            }
+
+            toggleThemeButtonLocation(); // Move the theme button on page load
+
+            window.addEventListener('resize', function() {
+                toggleThemeButtonLocation(); // Move the theme button when the window is resized
+            });
+        });
+    </script>
+      <script>
+     
+        document.addEventListener("DOMContentLoaded", () => {
+            const heartButton = document.getElementById('heartButton2');
+            heartButton.addEventListener('click', () => {
+                const heartIcon = heartButton.querySelector('i');
+                heartIcon.classList.toggle('far');
+                heartIcon.classList.toggle('fas');
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const heartButton = document.getElementById('heartButton3');
+            heartButton.addEventListener('click', () => {
+                const heartIcon = heartButton.querySelector('i');
+                heartIcon.classList.toggle('far');
+                heartIcon.classList.toggle('fas');
+            });
+        });
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            const heartButton = document.getElementById('heartButton4');
+            heartButton.addEventListener('click', () => {
+                const heartIcon = heartButton.querySelector('i');
+                heartIcon.classList.toggle('far');
+                heartIcon.classList.toggle('fas');
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const heartButton = document.getElementById('heartButton5');
+            heartButton.addEventListener('click', () => {
+                const heartIcon = heartButton.querySelector('i');
+                heartIcon.classList.toggle('far');
+                heartIcon.classList.toggle('fas');
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const heartButton = document.getElementById('heartButton6');
+            heartButton.addEventListener('click', () => {
+                const heartIcon = heartButton.querySelector('i');
+                heartIcon.classList.toggle('far');
+                heartIcon.classList.toggle('fas');
+            });
+        });
+    </script>
+    <!-- END OF ASIDE -->
+    <!-- Footer -->
+ 
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                  
+                </ul>
+            </div>
+            <div class="footer-links">
+                <p>Stay in touch</p>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                    <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                </ul>
+            </div>
+            <div class="footer-legal">
+                <p>&copy; Green Tech. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+   
+    
+        <!-- END OF ASIDE -->
+        <script>
+      
+    document.addEventListener('DOMContentLoaded', function () {
+        const blurElements = document.querySelectorAll('.blur-text');
+
+        blurElements.forEach(element => {
+            blurText(element);
+        });
+
+        document.addEventListener("click", function(event) {
+            var dropdownToggle = document.querySelector(".dropdown-toggle");
+            var dropdownContent = document.querySelector(".dropdown-content");
+
+            if (event.target === dropdownToggle) {
+                dropdownContent.style.display = (dropdownContent.style.display === "block") ? "none" : "block";
+            } else {
+                dropdownContent.style.display = "none";
+            }
+        });
+
+        const observer = new MutationObserver(mutations => {
+            mutations.forEach(mutation => {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                    const element = mutation.target;
+                    if (!element.classList.contains('blur-text')) {
+                        element.textContent = "(text is encrypted)";
+                    }
+                }
+            });
+        });
+
+        blurElements.forEach(element => {
+            observer.observe(element, { attributes: true });
+        });
+    });
+
+    function blurText(element) {
+        const originalText = element.textContent;
+        const blurredText = generateBlurredText(originalText);
+        element.textContent = blurredText;
+    }
+
+    function generateBlurredText(text) {
+        const chars = text.split('');
+        let newText = '';
+
+        chars.forEach(char => {
+            // Replace letters and numbers with random Unicode characters
+            const charCode = char.charCodeAt(0);
+            if ((char >= 'A' && char <= 'Z') || (char >= 'a' && char <= 'z') || (char >= '0' && char <= '9')) {
+                newText += String.fromCharCode(Math.floor(Math.random() * (122 - 97 + 1)) + 97); // Random lowercase letter
+            } else {
+                newText += char;
+            }
+        });
+
+        return newText;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const heartButton = document.getElementById('heartButton1');
+        heartButton.addEventListener('click', () => {
+            const heartIcon = heartButton.querySelector('i');
+            heartIcon.classList.toggle('far');
+            heartIcon.classList.toggle('fas');
+        });
+    });
+        </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.6.0/chart.min.js" integrity="sha512-GMGzUEevhWh8Tc/njS0bDpwgxdCJLQBWG3Z2Ct+JGOpVnEmjvNx6ts4v6A2XJf1HOrtOsfhv3hBKpK9kE5z8AQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
